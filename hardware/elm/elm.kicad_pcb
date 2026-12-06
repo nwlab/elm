@@ -13754,7 +13754,7 @@
 			(uuid "91064111-1749-4384-bffc-300d06426066")
 		)
 		(fp_text user "+"
-			(at -4.5 -0.05 0)
+			(at -3.145 11 0)
 			(layer "B.SilkS")
 			(uuid "f61f40ad-df4c-445c-9624-60a7e04e33ed")
 			(effects

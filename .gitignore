@@ -54,3 +54,4 @@ dkms.conf
 # debug information files
 *.dwo
 hardware/elm/elm-backups/*
+hardware/elm/~*
