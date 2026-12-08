@@ -4,14 +4,15 @@ Single-cell 18650 emergency lighting module: USB-C input, Li-ion charger with po
 on-board battery protection, and a 5 V boost that powers the light only when external power
 is absent.
 
-> **Status (2026-12-07):** the schematic is a 5 V derivative of
+> **Status (2026-12-08):** the schematic is a 5 V derivative of
 > [`contrib/minipc-power`](contrib/minipc-power). The automatic "external power present ->
 > load off" interlock is **implemented**: BQ25606 `PG` drives `/EN`, the legacy `J9`/`R27`
 > manual enable is gone, and `J7` is a 2-pin 5.08 mm output terminal. The legacy `Q5`/`Q6`
 > output switch has been removed, so the boost's own `EN` pin does the switching. The
-> **AOD4185** boost-input disconnect is still **planned, not implemented**. The PCB is
-> placed but **not routed**, and the outline must be checked against the placement. The
-> files in `hardware/elm/production/` are stale and must be regenerated before ordering.
+> **AOD4185** boost-input disconnect (`Q7`) is now **implemented** in the schematic and the
+> PCB, driven by `Q8` from the same `/EN` net (section 8.2). The PCB is placed but **not
+> routed**, and the outline must be checked against the placement. The files in
+> `hardware/elm/production/` are stale and must be regenerated before ordering.
 
 ## 1. Goal
 
@@ -54,15 +55,17 @@ What is in the current schematic/PCB:
   `Q5`/`Q6` output switch is removed);
 - BQ25606 `PG` wired to `/EN`; `R28` 100 k pulls `/EN` up to `VSYS` and `C35` 100 nF
   filters it, so the boost is off while USB-C is present (section 8.1);
+- `Q7` AOD4185 P-FET input switch between `VSYS` and the boost input (`BOOST_VIN`), with
+  `Q8` 2N7002 gate driver, `R29` 100 R, `R30` 100 k and `C39` 10 nF (section 8.2);
 - 2-pin 5.08 mm through-hole output terminal `J7` (`+5V`, `GND`);
 - charge-status LED and `CHG` test pad;
-- 57 placements, 53 nets, 79.2 x 22.4 mm outline, 1.6 mm, 4 layers;
-- placed but **not routed**: the current DRC reports 133 unconnected items (pads), 14
-  silkscreen/board-edge warnings, and two pre-existing `BT1` pin-name parity warnings.
+- 62 placements, 56 nets, 79.2 x 22.4 mm outline, 1.6 mm, 4 layers;
+- placed but **not routed**: the current DRC reports 145 unconnected items (pads), 14
+  silkscreen/board-edge warnings, and one pre-existing `BT1` footprint local-override
+  warning.
 
 What is **not** in the current design yet:
 
-- the AOD4185 switch between `VSYS` and the boost input;
 - battery-voltage sense / telemetry;
 - an `/EN` test pad;
 - mounting holes.
@@ -77,7 +80,7 @@ Also note:
   `J5`.
 - The PCB outline/placement disagree: the `Edge.Cuts` rectangle is 79.2 x 22.4 mm and the
   bottom-side battery holder sits inside it, but **all top-side footprints are below that
-  rectangle** (their Y coordinates run from about 59.3 mm to 72.1 mm, while the outline
+  rectangle** (their Y coordinates run from about 59.3 mm to 80.1 mm, while the outline
   ends at 57.8 mm). Verify the outline was not left behind after the last placement move,
   then route the board and clear DRC before fabrication.
 
@@ -86,14 +89,13 @@ Also note:
 ```text
 USB-C J1 ── VBUS ──┬── CH224Q U1 (CC1/CC2, CFG1 6.8k -> 9 V request)
                    ├── D1 SMF12A (TVS)
-                   └── BQ25606 U2 ──┬── VSYS ── Q7 AOD4185* ── TPS61088 U5 ── +5 V J7
+                   └── BQ25606 U2 ──┬── VSYS ── Q7 AOD4185 ── BOOST_VIN ── TPS61088 U5 ── +5 V J7
 
                                     └── BAT ── F1 ── BT1+
 
 BT1- ── Q1 reverse block ── Q2/Q3 + HY2113 ── GND
 
-Control: U2 PG (pin 7, open-drain, low = USB good) ── /EN ── U5 EN, Q7 gate drive*
-* planned: AOD4185 only
+Control: U2 PG (pin 7, open-drain, low = USB good) ── /EN ── U5 EN, Q8 -> Q7 gate drive
 ```
 
 Key nets:
@@ -102,6 +104,7 @@ Key nets:
 |---|---|
 | `VBUS` | USB-C input after the receptacle, before the charger |
 | `VSYS` | BQ25606 system output; alive from USB **or** from the battery |
+| `BOOST_VIN` | switched boost input, `VSYS` through `Q7`; the input capacitors sit here |
 | `BAT` | Battery positive after the fuse, at the charger BAT pins |
 | `/EN` | Boost enable; pulled up to `VSYS` by `R28`, pulled low by charger `PG` |
 | `+5V` | Regulated output to the luminaire, taken directly from the boost output |
@@ -168,7 +171,11 @@ protector is the primary safety device; the fuse is the backup.
 | Feedback | 5.00 V | `R19` 220 k / `R20` 69.8 k |
 | Compensation | `R21` 28.7 k, `C28` 680 pF, `C29` 33 pF | |
 | Soft start | 2.4 ms | `C27` 10 nF |
-| VSYS / input caps | `C5`, `C20`–`C22` 10 uF, `C23` 100 nF | |
+| Input switch | `Q7` AOD4185 | P-FET, `S` = `VSYS`, `D` = `BOOST_VIN` |
+| Gate drive | `Q8` 2N7002, `R29` 100 R | pulls the `Q7` gate low when `/EN` is high |
+| Gate bias / slew | `R30` 100 k, `C39` 10 nF | `VSYS`-to-gate, sets turn-off and slew |
+| Input caps | `C20`–`C22` 10 uF, `C23` 100 nF | on `BOOST_VIN`, behind `Q7` |
+| VSYS bulk | `C5` 10 uF | stays on `VSYS`, at the switch source |
 | Output caps | `C30`, `C31` 47 uF, `C38` 1 uF | |
 | Enable | `/EN` | high = on |
 | MODE | floating | PFM at light load |
@@ -184,11 +191,13 @@ protector is the primary safety device; the fuse is the backup.
 | Switching | `U5` `EN` | no series output FET |
 
 The legacy `Q5` CSD25404Q3 load switch, its `Q6` 2N7002 driver and the `R22`/`R23`/`C32`
-gate network are removed. The boost output therefore feeds `J7` directly, and the only
-way to turn the 5 V rail off is the boost's `EN` pin. This is the intended behaviour: when
-USB-C is present, `PG` pulls `/EN` low, the boost stops switching, and the output
-capacitors discharge into the luminaire. Removing the series FET also removes its
-`RDS(on)` loss and the need for a separate gate-drive network.
+gate network are removed. The boost output therefore feeds `J7` directly, and there is no
+series FET in the output path. The rail is turned off by the boost's `EN` pin, and `Q7`
+additionally removes the boost input (section 8.2). This is the intended behaviour: when
+USB-C is present, `PG` pulls `/EN` low, `Q8` releases the `Q7` gate, the boost stops
+switching and its input is disconnected; the output capacitors then discharge into the
+luminaire. Removing the series FET also removes its `RDS(on)` loss and the need for a
+separate output gate-drive network.
 
 At the full 5 V / 2.5 A output (12.5 W), the battery side draws about 4.6 A from a 3.0 V
 cell and about 3.8 A from a 3.7 V cell, assuming ~90 % efficiency. Check the 18650, fuse,
@@ -203,10 +212,13 @@ continuous rating for every cell and enclosure.
 | Pull-up | `R28` 100 k to `VSYS` | keeps `/EN` high when `PG` is high-impedance |
 | Filter | `C35` 100 nF to GND | filters `PG` and slows the edge |
 | Load | `U5` `EN` | high = boost on |
+| Load | `Q8` gate of the input switch | high = `Q7` on; both loads share `/EN` |
 | Removed | `J9`, `R27`, `Q5`, `Q6` | no manual enable, no output switch |
 
 `/EN` is no longer driven by a pad. `PG` pulls it low while USB-C power is good; when the
-source is removed, `PG` releases and `R28` pulls `/EN` up to `VSYS`, starting the boost.
+source is removed, `PG` releases and `R28` pulls `/EN` up to `VSYS`, starting the boost and
+turning `Q7` on. With `/EN` low, `Q8` is off, so `R30` holds the `Q7` gate at `VSYS` and the
+P-FET blocks reverse current from the boost input.
 
 ## 6. Interfaces and test pads
 
@@ -239,8 +251,12 @@ needed; `J2`/`J3` are only `BAT+`/`BAT-` test pads.
   the board edge when the outline is fixed, with silkscreen `+5V`/`GND` and a strain-relief
   point for the luminaire wires. The battery needs no separate connector: the `BT1` holder is
   the battery connection.
-- The planned AOD4185 is a **DPAK/TO-252** part. Check that it fits the 22.4 mm width,
-  does not collide with the holder on the bottom, and has enough copper for its losses.
+- The AOD4185 (`Q7`) is a **DPAK/TO-252** part, placed at about (86, 76) with its tab
+  (`D`/`BOOST_VIN`) to the right and `S` (`VSYS`) to the left. `Q8` sits in the free area
+  toward `J7`, and the `R29`/`R30`/`C39` gate network sits below-left of `Q7`. This
+  placement is provisional: keep the gate loop short when the outline is fixed and the
+  board is re-placed and routed. Check that the DPAK fits the 22.4 mm width, does not
+  collide with the holder on the bottom, and has enough copper for its losses.
 
 ## 8. Design changes
 
@@ -269,7 +285,8 @@ Implemented in the schematic:
   divide the node.
 - `PG` is connected to `/EN`. `PG` only pulls low; it does not drive high.
 - `C35` 100 nF remains as the filter.
-- `U5` EN and the planned AOD4185 control share the same `/EN` net.
+- `U5` EN and the `Q8` gate driver of the AOD4185 switch share the same `/EN` net, so one
+  signal disables the boost and cuts its input at the same time.
 - `Q5`, `Q6`, `R22`, `R23` and `C32` are removed; the boost output feeds `J7` directly.
 
 Resulting logic:
@@ -284,57 +301,64 @@ renegotiates. `C35` plus the 100 k pull-up gives a short delay, but verify there
 visible load flash. If there is, add a small RC/retriggerable delay or use a supply
 voltage monitor with hysteresis.
 
-### 8.2 AOD4185 boost-input disconnect
+### 8.2 AOD4185 boost-input disconnect (implemented)
 
 The boost `EN` pin already turns the 5 V rail off. The AOD4185 is an **input-side** switch:
 it removes `VSYS` from the TPS61088 so the converter is completely unpowered while
 charging. This is stronger than `EN` alone and removes input leakage.
 
-Placement and gate drive:
+Placement and gate drive (as built):
 
 ```text
-VSYS ── S ── Q7 AOD4185 ── D ── U5 VIN
+VSYS ── S ── Q7 AOD4185 ── D ── BOOST_VIN ── U5 VIN
              │ G
-             ├── R_GS 100k ── S (VSYS)
-             ├── C_GS 10nF ── S (optional slew)
-             └── R_G 100R ── Q8 drain
+             ├── R30 100k ── S (VSYS)
+             ├── C39 10nF ── S (slew)
+             └── R29 100R ── Q8 drain
 
 Q8 2N7002: G = /EN, S = GND
 ```
 
-- Source at `VSYS`, drain at `U5 VIN`. The body diode (anode at drain, cathode at source)
-  then blocks `VSYS -> VIN` when Q7 is off. **Do not swap source and drain**, or the body
-  diode will conduct and the switch will do nothing.
-- Place Q7 before the boost input capacitors so those capacitors discharge when Q7 is off.
-- `R_GS` 100 k keeps Q7 off if the control node floats.
-- `Q8` pulls the gate low when `/EN` is high. `R_G` and `C_GS` set the gate slew; start
-  with 100 Ω / 10 nF and increase `R_G` if the inrush into the boost input capacitors is
-  too high. `R_GS` sets the turn-off (100 k × `C_GS`).
-- Keep the gate loop short and place `R_GS`/`C_GS` right at Q7.
+- `Q7` AOD4185 P-FET, `S` at `VSYS`, `D` at the boost input (net `BOOST_VIN`). The body
+  diode (anode at drain, cathode at source) then blocks `VSYS -> VIN` when `Q7` is off.
+  **Do not swap source and drain**, or the body diode will conduct and the switch will do
+  nothing.
+- Place `Q7` before the boost input capacitors (`C20`–`C23`) so those capacitors discharge
+  when `Q7` is off. `C5` 10 uF stays on `VSYS` as bulk at the switch source.
+- `R30` 100 k keeps the `Q7` gate at `VSYS` (off) if the control node floats.
+- `Q8` pulls the gate low when `/EN` is high. `R29` and `C39` set the gate slew; start
+  with 100 Ω / 10 nF and increase `R29` if the inrush into `C20`–`C23` is too high. `R30`
+  sets the turn-off (100 k × `C39`).
+- Keep the gate loop short and place `R30`/`C39` right at `Q7`.
 - AOD4185 is a **-40 V, -40 A DPAK** P-FET with `RDS(on)` around 12-15 mΩ at
   `VGS = -10 V` (check the exact datasheet). At a 1S gate drive of -3.0 to -4.2 V it is
   not fully enhanced; check the -4.5 V curve and calculate `I²R`. At 4.6 A input and
   30 mΩ that is about 0.63 W in a DPAK, which is acceptable only with copper and thermal
   relief.
-- The DPAK tab is the drain (`U5 VIN`), not the source. Plan the copper accordingly.
+- The DPAK tab is the drain (`BOOST_VIN`), not the source. Plan the copper accordingly.
 - The AOD4185 is **not** part of the battery safety path. Keep `Q1`–`Q3`, the fuse and
   the HY2113 directly on the cell.
 
-The AOD4185 is optional if the only goal is "light off while charging": `PG -> EN` already
-does that. It is useful when you want the boost truly unpowered and want to eliminate its
-input leakage. The 5 V output is taken directly from the boost, so there is no output FET
-to reuse for the input disconnect.
+In the PCB, `Q7` uses `Package_TO_SOT_SMD:TO-252-3_TabPin2` (pad 1 = gate, pad 2 = tab =
+drain, pad 3 = source), so the source lead is the one facing `VSYS` and the tab sits on
+the `BOOST_VIN` copper. `Q8` is placed toward `J7`, with `R29`/`R30`/`C39` below-left of
+`Q7`; keep that gate loop short when the board is re-placed and routed.
+
+The AOD4185 is still optional if the only goal is "light off while charging": `PG -> EN`
+already does that. It is useful when you want the boost truly unpowered and want to
+eliminate its input leakage. The 5 V output is taken directly from the boost, so there is
+no output FET to reuse for the input disconnect.
 
 ### 8.3 Cleanup before the next revision
 
 - Update the title block from `minipc-power` to `Elm`, and fix the `1S2P` / `J5` notes.
 - Add `/EN` and `VBAT_SENSE` test pads (470 k top / 1 M bottom from `BAT` is enough).
-- Add the AOD4185 input switch and its gate drive (section 8.2), with `R_GS`/`C_GS` at Q7.
 - Add mounting holes and check the DPAK keep-out.
-- Route the board (currently 133 unconnected items), re-run DRC until clean, then regenerate
+- Route the board (currently 145 unconnected items), re-run DRC until clean, then regenerate
   `production/` (BOM, positions, netlist, zip).
-- Update the BOM: `J7` 5.08 mm terminal added; `Q5`, `Q6`, `R22`, `R23` and `C32` removed;
-  add the AOD4185 and its gate-drive parts when 8.2 is built.
+- Update the BOM: `J7` 5.08 mm terminal, the AOD4185 (`Q7`) and its gate-drive parts
+  (`Q8`, `R29`, `R30`, `C39`) are added; `Q5`, `Q6`, `R22`, `R23` and `C32` are removed.
+  The AOD4185 and 2N7002 LCSC codes are still blank.
 - Verify the 1.44 A charge current against the chosen cell's datasheet. `R3` sets it;
   scale `R3` if the cell is rated below ~1 A charge.
 - Confirm the NTC is fitted or replaced with the correct fixed resistor; leaving `J4`
@@ -360,8 +384,9 @@ current-limited supply.
    transient, switch-node waveform, and connector voltage drop.
 7. **Output connector:** verify `+5V`/`GND` polarity, solder joints, and temperature at
    full load; check that the wires and strain relief cannot pull on the pads.
-8. **AOD4185 (after 8.2):** gate waveform, turn-on inrush, `VDS` and temperature at full
-   load, and behaviour at 3.0 V cell.
+8. **AOD4185 (`Q7`/`Q8`):** gate waveform, turn-on inrush into `C20`–`C23`, `VDS` and
+   temperature at full load, and behaviour at a 3.0 V cell. Confirm the switch blocks
+   `VSYS -> BOOST_VIN` with `/EN` low (no light, no boost input current).
 9. **Protection:** over-discharge, over-charge, over-current and short-circuit tests on a
    current-limited supply first; verify the HY2113, then the fuse as backup.
 10. **Reverse polarity:** use a dummy cell / supply, never a real cell first.
@@ -411,8 +436,8 @@ rail and the battery/charger section.
 1. **Load definition:** is the luminaire a 5 V LED module/strip, or a bare LED that needs a
    constant-current driver? The board currently provides a 5 V voltage source.
 2. **Charge current:** is 1.44 A acceptable for the selected 18650? If not, change `R3`.
-3. **AOD4185:** is the DPAK package and its loss at 1S gate drive acceptable, or should a
-   smaller logic-level P-FET be used for the input disconnect?
+3. **AOD4185:** the DPAK is now placed (`Q7`). Is its loss at 1S gate drive acceptable in
+   the enclosure, or should a smaller logic-level P-FET be used for the input disconnect?
 4. **Automatic control:** is BQ25606 `PG` reliable enough during PD renegotiation, or is a
    separate VBUS comparator with hysteresis needed?
 5. **Mechanical:** confirm the 5.08 mm terminal's current rating and strain relief, plus
