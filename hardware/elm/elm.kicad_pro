@@ -70,7 +70,16 @@
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "npth_inside_courtyard|124160000|43810000|0af0050c-f5c5-4f7b-83a5-b49177f6d967|11cf6b1d-59ba-4551-bf35-480900cb5abb",
+          ""
+        ],
+        [
+          "npth_inside_courtyard|124160000|49590000|a6cc95ad-a598-4d8c-89d9-6003faa2b704|11cf6b1d-59ba-4551-bf35-480900cb5abb",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -705,7 +714,7 @@
         "uuid": "40df2a88-3eae-4255-a1df-48e0fea9e2d5"
       }
     ],
-    "used_designators": "#PWR26-27,#PWR30,#PWR87,BT1,C35,J5-6,J9,R27-28,TH1",
+    "used_designators": "#PWR26-27,#PWR30-31,#PWR73,#PWR87,BT1,C35,J2,J5-6,J9,R27-28,TH1",
     "variants": []
   },
   "sheets": [
