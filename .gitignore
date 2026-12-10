@@ -56,3 +56,6 @@ dkms.conf
 hardware/elm/elm-backups/*
 hardware/elm/~*
 .tmp-preview/*
+
+# Python files
+*.pyc

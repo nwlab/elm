@@ -410,7 +410,8 @@ current-limited supply.
 
 ```text
 hardware/elm/                 KiCad 10 project, schematic, PCB, footprints, 3D models
-hardware/elm/production/      fabrication outputs — currently stale, regenerate
+hardware/elm/sim/             SPICE testbenches (ngspice shared library from KiCad)
+hardware/elm/production/      fabrication outputs - currently stale, regenerate
 contrib/minipc-power/         upstream reference design and design notes
 contrib/TP4056-LiPo-charger-with-DW01A-and-FS8205A-MOSFET-protection/
                               TP4056 protection/charger reference
