@@ -4,7 +4,7 @@ Single-cell 18650 emergency lighting module: USB-C input, Li-ion charger with po
 on-board battery protection, and a 5 V boost that powers the light only when external power
 is absent.
 
-> **Status (2026-12-10):** the schematic is a 5 V derivative of
+> **Status (2026-12-14):** the schematic is a 5 V derivative of
 > [`contrib/minipc-power`](contrib/minipc-power). The automatic "external power present ->
 > load off" interlock is **implemented**: BQ25606 `PG` drives `/EN`, the legacy `J9`/`R27`
 > manual enable is gone, and the output is the USB-A socket `J2` plus two 1 mm² solder pads,
@@ -63,13 +63,12 @@ What is in the current schematic/PCB:
   (1 mm² each, wires soldered) as an alternative;
 - charge-status LED, and a 10 k NTC (`TH1`, 1206 on the bottom side under the cell);
 - 61 placements, 231 pads, 39 nets, 79.2 x 22.4 mm outline, 1.6 mm, 4 layers;
-- placed but **not routed**: the current DRC reports 28 violations plus 147 unconnected
-  items (pads). 18 of the violations are courtyard flags from the `BT1` holder's
-  board-sized courtyard (every through-hole pad on the board is "inside" it, and `TH1`
-  "overlaps" it), 9 are silkscreen warnings (reference texts over an outline, plus the
-  deliberate `J2` overhang) and one is a pre-existing `BT1` footprint local-override
-  warning. There are no clearance, shorting or solder-mask errors, and no real courtyard
-  overlap.
+- placed but **not routed**: the current DRC reports 15 violations plus 147 unconnected
+  items (pads). 12 are "pad inside courtyard" flags and one is a courtyard "overlap" from
+  the `BT1` holder's board-sized courtyard (every through-hole pad on the board is
+  "inside" it, and `TH1` "overlaps" it), one is a pre-existing `BT1` footprint local-override
+  warning, and one is `BT1`'s own `+` polarity mark over its battery pad. There are no
+  clearance, shorting or solder-mask errors, and no real courtyard or silkscreen issues.
 
 What is **not** in the current design yet:
 
@@ -87,8 +86,8 @@ Also note:
   is **1S1P**; `J2` is the USB-A 5 V output socket, `J5` the `+5V` wire pad and `J6` the
   `GND` wire pad.
 - The PCB placement is **done**: all 61 footprints sit inside the 79.2 x 22.4 mm
-  `Edge.Cuts` rectangle; only the `J1` USB-C mouth overhangs the right edge and the `J2`
-  USB-A shell overhangs the left edge, both by design. The board is **not routed**; route
+  `Edge.Cuts` rectangle; only the `J1` USB-C mouth overhangs the right edge, by design, and
+  the `J2` USB-A body sits just inside the left edge. The board is **not routed**; route
   it and clear DRC before fabrication.
 
 ## 4. Architecture
@@ -194,7 +193,7 @@ protector is the primary safety device; the fuse is the backup.
 |---|---|---|
 | Output | `+5V` from the boost | `U5` pins 14–16, `C30`/`C31` 47 uF, `C38` 1 uF |
 | Feedback | `R19` 220 k from `+5V` | senses the same node that feeds the load |
-| Output socket | `J2` USB-A (Molex 67643 horizontal) | main output; VBUS pin to `+5V`, shell to `GND` |
+| Output socket | `J2` USB-A (GCT USB1046 horizontal) | main output; VBUS pin to `+5V`, shell to `GND` |
 | Output pads | `J5` (`+5V`), `J6` (`GND`) | 1 mm² solder pads; wires soldered |
 | Switching | `U5` `EN` | no series output FET |
 
@@ -252,32 +251,32 @@ needed; there are no `BAT+`/`BAT-` test pads any more.
 
 - The current `Edge.Cuts` rectangle is 79.2 x 22.4 mm, 1.6 mm thick.
 - 4 layers, JLCPCB `JLC04161H-7628` stackup.
-- All components on the top side; 18650 holder on the bottom side.
+- All components on the top side; the 18650 holder and the NTC (`TH1`) on the bottom side.
 - The placement is **done**: 61 footprints, weighted-HPWL optimised with the connectors
   fixed. The boost (`U5`, `L3`, the `BOOST_VIN` caps, `Q7`/`Q8` and the gate network) is in
   the left half next to the `+5V` output (`J2`, `J5`); the USB-C input, TVS, PD sink and
   charger (`U2`, `L1`, VBUS/PMID caps) are in the middle-right next to `J1`; the low-side
   protection FETs `Q1`-`Q3` and `U3` run along the bottom edge next to `BAT-`; the fuse `F1`
   sits next to `BAT+`; `R7`-`R10`/`C8` sit between `U3` and the FETs. All courtyards are at
-  least 0.17 mm apart and inside the outline (except the `J1` and `J2` mouths). Weighted
-  HPWL (GND excluded) is 276 mm.
+  least 0.16 mm apart and inside the outline (except the `J1` mouth). Weighted HPWL (GND
+  excluded) is 266 mm.
 - `J1` is at the right edge with the mouth overhanging it, so the USB-C cable exits to the
-  right. **Mechanical caveat:** the `BT1` `BAT-` through-hole pad at `(127.845, 46.6)` lies
-  under the `J1` shell; keep the top-side solder fillet low, or move `J1` / use a mid-mount
-  receptacle, if the shell cannot clear the joint. The courtyard flags in DRC are a false
-  positive of the holder's board-sized courtyard against through-hole pads.
-- `J2` is a horizontal USB-A socket at the left edge: `(59.505, 43.1)`, rotated 270°, with
-  the mouth overhanging the left edge by 5.8 mm. **Mechanical caveat:** its shell and
-  through-hole pads span `y = 38.0 … 55.2` mm, so it sits above the `BT1` `BAT+` joint at
-  `(54.945, 46.6)`; keep that fillet low or move the socket if the shell cannot clear it.
-- The AOD4185 (`Q7`) is a **DPAK/TO-252** part at `(87.55, 50.1)`, rotated 180° so the tab
+  right. The `BT1` `BAT-` through-hole pad at `(127.845, 46.6)` under the `J1` shell is
+  **intentional**; keep the top-side solder fillet low so the shell still clears the joint.
+  The courtyard flags in DRC are a false positive of the holder's board-sized courtyard
+  against through-hole pads.
+- `J2` is a horizontal USB-A socket (GCT USB1046) at the left edge: `(59.025, 46.6)`,
+  rotated 270°, body `0.47 mm` inside the outline. The `BT1` `BAT+` through-hole joint at
+  `(54.945, 46.6)` under the socket body is **intentional** (the shell pins sit further
+  right, at `x = 62.575`, `y = 40.2 / 53.0`); just keep that fillet low.
+- The AOD4185 (`Q7`) is a **DPAK/TO-252** part at `(88.7, 52.0)`, rotated 180° so the tab
   (`D`/`BOOST_VIN`) faces the boost input capacitors `C20`-`C23` and `L3`, and the source
-  lead (`S`/`VSYS`) faces the charger/battery side. `Q8` sits to its right at `(98.55, 50.0)`,
-  with `R29`/`R30`/`C39` between them at `x = 94.7 … 97.9`; keep that gate loop short when
+  lead (`S`/`VSYS`) faces the charger/battery side. `Q8` sits to its right at `(98.25, 49.65)`,
+  with `R29`/`R30`/`C39` between them at `x = 95.9 … 98.4`; keep that gate loop short when
   routing. The DPAK fits the 22.4 mm width, does not collide with the holder, and has room
   for copper.
-- The `/EN` run from `U2` pin 7 to `U5` `EN` and `Q8` is about 25 mm. It is filtered and
-  slow, but route it away from the `L3`/`L1` switch nodes.
+- The `/EN` run from `U2` pin 7 to `U5` `EN` is about 13 mm, with a short branch to `Q8`.
+  It is filtered and slow, but route it away from the `L3`/`L1` switch nodes.
 - The output goes to `J2` and to the `J5`/`J6` pads on the left edge; add strain relief. The
   battery needs no separate connector: the `BT1` holder is the battery connection.
 
@@ -363,10 +362,10 @@ Q8 2N7002: G = /EN, S = GND
   the HY2113 directly on the cell.
 
 In the PCB, `Q7` uses `Package_TO_SOT_SMD:TO-252-3_TabPin2` (pad 1 = gate, pad 2 = tab =
-drain, pad 3 = source). At `(87.55, 50.1)` rotated 180°, the tab (`D`/`BOOST_VIN`) faces
+drain, pad 3 = source). At `(88.7, 52.0)` rotated 180°, the tab (`D`/`BOOST_VIN`) faces
 the boost input capacitors and `L3`, and the source lead (`S`/`VSYS`) faces the battery
-side. `Q8` sits to its right, with `R29`/`R30`/`C39` between them; keep that gate loop short
-when routing.
+side. `Q8` sits to its right at `(98.25, 49.65)`, with `R29`/`R30`/`C39` between them; keep
+that gate loop short when routing.
 
 The AOD4185 is still optional if the only goal is "light off while charging": `PG -> EN`
 already does that. It is useful when you want the boost truly unpowered and want to
@@ -467,8 +466,7 @@ rail and the battery/charger section.
 4. **Automatic control:** is BQ25606 `PG` reliable enough during PD renegotiation, or is a
    separate VBUS comparator with hysteresis needed?
 5. **Mechanical:** confirm the USB-A output (`J2`) and the output pads / wire gauge and
-   strain relief, plus mounting holes, enclosure, battery holder clearance and the shell
-   clearance over the `BT1` `BAT+` joint.
+   strain relief, plus mounting holes, enclosure and battery holder clearance.
 6. **Fail-safe:** should a control failure leave the light on (emergency priority) or off
    (battery priority)? The boost is off only while `PG` pulls `/EN` low; with USB absent,
    `R28` pulls `/EN` high and turns the light on. An open `R28` leaves `/EN` undefined.
