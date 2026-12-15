@@ -7,3 +7,6 @@
 [submodule "contrib/kicad-skills"]
 	path = contrib/kicad-skills
 	url = https://github.com/jvanderberg/kicad-skills.git
+[submodule "contrib/AI-PCB-layout"]
+	path = contrib/AI-PCB-layout
+	url = https://github.com/ChengminLi/AI-PCB-layout.git
