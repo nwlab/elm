@@ -1,10 +1,10 @@
 """SPICE checks of static setpoints in the elm schematic.
 
-- boost feedback ladder with the JP1/JP2 solder jumpers (R19 220k top,
-  R20 69.8k bottom, R31 66.5k and R32 88.7k switched to GND) against the
+- boost feedback ladder with the JP1/JP2 solder jumpers (R8 220k top,
+  R9 69.8k bottom, R12 66.5k and R13 88.7k switched to GND) against the
   TPS61088-Q1 reference (Vref = 1.204 V) -> 5 V default, 9 V and 12 V
   regulation points;
-- charger TS divider (R4 5.23k from REGN, R5 30.9k, 10k NTC TH1) ->
+- charger TS divider (R14 5.23k from REGN, R15 30.9k, 10k NTC TH1) ->
   fraction of REGN seen by the BQ25606 TS pin at 25 C and with no NTC.
 
 Run:  python setpoints.py
@@ -28,19 +28,19 @@ def op_value(net, vector):
 
 def boost_setpoint(label, jp1, jp2):
     # Feedback ladder topology:
-    #   VOUT -- R19 220k -- FB -- R20 69.8k -- GND
-    #   FB -- JP1 -- FB_SEL -- R31 66.5k -- GND
-    #   FB_SEL -- JP2 -- FB_12 -- R32 88.7k -- GND
+    #   VOUT -- R8 220k -- FB -- R9 69.8k -- GND
+    #   FB -- JP1 -- FB_SEL -- R12 66.5k -- GND
+    #   FB_SEL -- JP2 -- FB_12 -- R13 88.7k -- GND
     # Closed jumpers are ideal 0 V sources; open jumpers are omitted.
     lines = [
         "Boost feedback divider (%s)" % label,
         "Vout vout 0 5",
-        "R19 vout fb 220k",
-        "R20 fb 0 69.8k",
+        "R8 vout fb 220k",
+        "R9 fb 0 69.8k",
         "Vj1 fb fb_sel 0" if jp1 else "* JP1 open",
-        "R31 fb_sel 0 66.5k",
+        "R12 fb_sel 0 66.5k",
         "Vj2 fb_sel fb_12 0" if jp2 else "* JP2 open",
-        "R32 fb_12 0 88.7k",
+        "R13 fb_12 0 88.7k",
         ".op",
         ".end",
     ]
@@ -67,8 +67,8 @@ def ts_divider():
         net = f"""
 BQ25606 TS divider ({label})
 Vregn regn 0 5
-R4 regn ts 5.23k
-R5 ts 0 30.9k
+R14 regn ts 5.23k
+R15 ts 0 30.9k
 Rn ts 0 {rntc}
 .op
 .end

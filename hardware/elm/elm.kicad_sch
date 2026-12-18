@@ -5,7 +5,7 @@
 	(uuid "40df2a88-3eae-4255-a1df-48e0fea9e2d5")
 	(paper "A3")
 	(title_block
-		(title "minipc-power: USB-C PD / 1S1P power board")
+		(title "Elm")
 		(date "2026-10-24")
 		(rev "2")
 	)
@@ -6269,7 +6269,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "R1 6.8k selects 9 V (CH224 table 5-1).\nD+/D- open on purpose (PD uses CC; charger ILIM\nsets the input limit only with D+/D- open)."
+	(text "R5 6.8k selects 9 V (CH224 table 5-1).\nD+/D- open on purpose (PD uses CC; charger ILIM\nsets the input limit only with D+/D- open)."
 		(exclude_from_sim no)
 		(at 76.708 111.506 0)
 		(effects
@@ -6291,7 +6291,7 @@
 		)
 		(uuid "1896c382-44cb-48e5-a45c-eeed036bf888")
 	)
-	(text "WARNING: J2 USB-A is USB-safe ONLY at 5 V\n(JP1 open, JP2 open). At 9 V/12 V use J5/J6."
+	(text "WARNING: J4 USB-A is USB-safe ONLY at 5 V\n(JP1 open, JP2 open). At 9 V/12 V use J2/J3."
 		(exclude_from_sim no)
 		(at 218.44 257 0)
 		(effects
@@ -6303,7 +6303,7 @@
 		)
 		(uuid "1e0a8784-2760-5f43-841d-51a77e7709c0")
 	)
-	(text "Q1: a reversed pack turns it off and its body diode\nblocks, so U3 never sees reverse voltage.\nTrip: 250 mV / (Q2+Q3) = ~17 A hot ... ~45 A cold."
+	(text "Q3: a reversed pack turns it off and its body diode\nblocks, so U4 never sees reverse voltage.\nTrip: 250 mV / (Q4+Q5) = ~17 A hot ... ~45 A cold."
 		(exclude_from_sim no)
 		(at 311.15 146.05 0)
 		(effects
@@ -6314,7 +6314,7 @@
 		)
 		(uuid "21249c4b-eb5b-5f3e-9706-76fb0510b9e5")
 	)
-	(text "Feedback select (solder jumpers, default = both open):\n  JP1 open,  JP2 open   ->  5.0 V  (Rbottom = R20 = 69.8k)\n  JP1 short, JP2 open   ->  9.0 V  (R20 || R31 = 34.06k)\n  JP1 short, JP2 short  -> 12.0 V  (R20 || R31 || R32 = 24.61k)\nJP2 alone has no effect. Keep VOUT <= 12 V.\nVOUT = 1.204 V x (1 + R19 / Rbottom)"
+	(text "Feedback select (solder jumpers, default = both open):\n  JP1 open,  JP2 open   ->  5.0 V  (Rbottom = R9 = 69.8k)\n  JP1 short, JP2 open   ->  9.0 V  (R9 || R12 = 34.06k)\n  JP1 short, JP2 short  -> 12.0 V  (R9 || R12 || R13 = 24.61k)\nJP2 alone has no effect. Keep VOUT <= 12 V.\nVOUT = 1.204 V x (1 + R8 / Rbottom)"
 		(exclude_from_sim no)
 		(at 218.44 281 0)
 		(effects
@@ -6360,7 +6360,7 @@
 		)
 		(uuid "9b402227-db6a-446e-b556-3a0065ad9551")
 	)
-	(text "RT1 5.23k / RT2 30.9k: 0-60 C window\nwith a 103AT NTC"
+	(text "R14 5.23k / R15 30.9k: 0-60 C window\nwith a 103AT NTC"
 		(exclude_from_sim no)
 		(at 232.41 136.652 0)
 		(effects

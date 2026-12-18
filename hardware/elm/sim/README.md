@@ -14,8 +14,8 @@ python hardware/elm/sim/setpoints.py
 
 | Script | Checks |
 |---|---|
-| `input_switch.py` | `Q7` input switch, `Q8` driver, `/EN` RC interlock: on/off logic, body-diode blocking, gate drive at 4.2 V and 3.0 V cell, turn-on inrush, effect of `C39` |
-| `setpoints.py` | boost feedback ladder (`R19` 220 k / `R20` 69.8 k, plus `R31` 66.5 k via `JP1` and `R32` 88.7 k via `JP2`) for the 5 V default, 9 V and 12 V DC setpoints, plus the JP2-alone case; charger TS divider (`R4`/`R5` + NTC) |
+| `input_switch.py` | `Q2` input switch, `Q1` driver, `/EN` RC interlock: on/off logic, body-diode blocking, gate drive at 4.2 V and 3.0 V cell, turn-on inrush, effect of `C1` |
+| `setpoints.py` | boost feedback ladder (`R8` 220 k / `R9` 69.8 k, plus `R12` 66.5 k via `JP1` and `R13` 88.7 k via `JP2`) for the 5 V default, 9 V and 12 V DC setpoints, plus the JP2-alone case; charger TS divider (`R14`/`R15` + NTC) |
 
 ## Scope and limits
 

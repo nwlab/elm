@@ -4021,8 +4021,7 @@
 		)
 		(property "Value" "VOUT"
 			(at 0 3.15 0)
-			(layer "F.Fab")
-			(hide yes)
+			(layer "F.SilkS")
 			(uuid "c670684e-24d0-4310-b517-dcb50dc7296a")
 			(effects
 				(font
@@ -11354,9 +11353,8 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 0 3.15 0)
-			(layer "F.Fab")
-			(hide yes)
+			(at -0.15 -3.15 0)
+			(layer "F.SilkS")
 			(uuid "e95f63f9-0a2a-4690-a1c0-ce4086563a87")
 			(effects
 				(font
@@ -14440,7 +14438,7 @@
 		(layer "Edge.Cuts")
 		(uuid "45303c43-120b-4f2f-92d5-c6576d35abcc")
 	)
-	(gr_text "J2 USB-A: 5V ONLY\n9V/12V: USE J2/J3"
+	(gr_text "J4 USB-A: 5V ONLY\n9V/12V: USE J2/J3"
 		(at 52.4 38.4 0)
 		(layer "F.SilkS")
 		(uuid "ec975815-1c1e-5d79-b8b1-c198c8b7efb4")
@@ -14460,6 +14458,19 @@
 			(font
 				(size 0.8 0.8)
 				(thickness 0.12)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "DIANA\n2027"
+		(at 123.4 39.5 0)
+		(layer "F.SilkS")
+		(uuid "53ae7da1-3f1f-4bc6-9a35-135a67d264fa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.2)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
