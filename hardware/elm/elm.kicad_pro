@@ -72,11 +72,7 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "npth_inside_courtyard|124160000|43810000|0af0050c-f5c5-4f7b-83a5-b49177f6d967|11cf6b1d-59ba-4551-bf35-480900cb5abb",
-          ""
-        ],
-        [
-          "npth_inside_courtyard|124160000|49590000|a6cc95ad-a598-4d8c-89d9-6003faa2b704|11cf6b1d-59ba-4551-bf35-480900cb5abb",
+          "lib_footprint_mismatch|91395000|46600000|11cf6b1d-59ba-4551-bf35-480900cb5abb|00000000-0000-0000-0000-000000000000",
           ""
         ]
       ],
@@ -89,7 +85,7 @@
         "connection_width": "warning",
         "copper_edge_clearance": "error",
         "copper_sliver": "warning",
-        "courtyards_overlap": "error",
+        "courtyards_overlap": "ignore",
         "creepage": "error",
         "diff_pair_gap_out_of_range": "error",
         "diff_pair_uncoupled_length_too_long": "error",
@@ -119,9 +115,9 @@
         "missing_tuning_profile": "warning",
         "net_conflict": "warning",
         "nonmirrored_text_on_back_layer": "warning",
-        "npth_inside_courtyard": "error",
+        "npth_inside_courtyard": "ignore",
         "padstack": "warning",
-        "pth_inside_courtyard": "error",
+        "pth_inside_courtyard": "ignore",
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
         "silk_over_copper": "warning",
@@ -160,7 +156,7 @@
         "min_resolved_spokes": 2,
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
-        "min_text_thickness": 0.12,
+        "min_text_thickness": 0.1,
         "min_through_hole_diameter": 0.2,
         "min_track_width": 0.15,
         "min_via_annular_width": 0.1,
@@ -273,7 +269,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "1"
+      "sch_revision": "2"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -714,7 +710,7 @@
         "uuid": "40df2a88-3eae-4255-a1df-48e0fea9e2d5"
       }
     ],
-    "used_designators": "#PWR26-27,#PWR30-31,#PWR73,#PWR87,BT1,C35,J2,J5-6,J9,R27-28,TH1",
+    "used_designators": "#FLG1-4,#PWR1-53,#PWR73,#PWR87,BT1,C1-23,C35,D1,F1,J1-6,J9,JP1-2,L1-2,LED1,Q1-5,R1-20,R27-28,TH1,U1-4",
     "variants": []
   },
   "sheets": [

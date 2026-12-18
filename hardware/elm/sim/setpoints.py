@@ -1,8 +1,10 @@
 """SPICE checks of static setpoints in the elm schematic.
 
-- boost feedback divider (R19 220k / R20 69.8k) against the TPS61088
-  reference (Vref = 1.204 V) -> +5V regulation point;
-- charger TS divider (R4 5.23k from REGN, R5 30.9k, 10k NTC at J4) ->
+- boost feedback ladder with the JP1/JP2 solder jumpers (R19 220k top,
+  R20 69.8k bottom, R31 66.5k and R32 88.7k switched to GND) against the
+  TPS61088-Q1 reference (Vref = 1.204 V) -> 5 V default, 9 V and 12 V
+  regulation points;
+- charger TS divider (R4 5.23k from REGN, R5 30.9k, 10k NTC TH1) ->
   fraction of REGN seen by the BQ25606 TS pin at 25 C and with no NTC.
 
 Run:  python setpoints.py
@@ -24,19 +26,40 @@ def op_value(net, vector):
     return ng.read_wrdata(out)[-1][-1]
 
 
-def boost_setpoint():
-    # Drive the output and read FB: FB = Vout * R20 / (R19 + R20).
-    net = """
-Boost feedback divider
-Vout vout 0 5
-R19 vout fb 220k
-R20 fb 0 69.8k
-.op
-.end
-"""
+def boost_setpoint(label, jp1, jp2):
+    # Feedback ladder topology:
+    #   VOUT -- R19 220k -- FB -- R20 69.8k -- GND
+    #   FB -- JP1 -- FB_SEL -- R31 66.5k -- GND
+    #   FB_SEL -- JP2 -- FB_12 -- R32 88.7k -- GND
+    # Closed jumpers are ideal 0 V sources; open jumpers are omitted.
+    lines = [
+        "Boost feedback divider (%s)" % label,
+        "Vout vout 0 5",
+        "R19 vout fb 220k",
+        "R20 fb 0 69.8k",
+        "Vj1 fb fb_sel 0" if jp1 else "* JP1 open",
+        "R31 fb_sel 0 66.5k",
+        "Vj2 fb_sel fb_12 0" if jp2 else "* JP2 open",
+        "R32 fb_12 0 88.7k",
+        ".op",
+        ".end",
+    ]
+    net = "\n".join(lines) + "\n"
     vfb = op_value(net, "v(fb)")
     vout = 5.0 * 1.204 / vfb
-    print("boost FB at Vout=5 V: %.4f V -> regulated Vout = %.3f V" % (vfb, vout))
+    print(
+        "boost %-14s (JP1 %-5s, JP2 %-5s): VFB %.4f V at 5 V test -> regulated Vout = %.3f V"
+        % (label, "short" if jp1 else "open", "short" if jp2 else "open", vfb, vout)
+    )
+
+
+def boost_setpoints():
+    # Default (both jumpers open), 9 V (JP1 only), 12 V (both), plus the
+    # JP2-alone case which must leave the 5 V divider unchanged.
+    boost_setpoint("5 V default", False, False)
+    boost_setpoint("9 V", True, False)
+    boost_setpoint("12 V", True, True)
+    boost_setpoint("5 V (JP2 only)", False, True)
 
 
 def ts_divider():
@@ -55,5 +78,5 @@ Rn ts 0 {rntc}
 
 
 if __name__ == "__main__":
-    boost_setpoint()
+    boost_setpoints()
     ts_divider()
