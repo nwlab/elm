@@ -10,3 +10,6 @@
 [submodule "contrib/AI-PCB-layout"]
 	path = contrib/AI-PCB-layout
 	url = https://github.com/ChengminLi/AI-PCB-layout.git
+[submodule "contrib/kicad_jlcimport"]
+	path = contrib/kicad_jlcimport
+	url = https://github.com/jvanderberg/kicad_jlcimport.git

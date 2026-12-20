@@ -22,9 +22,11 @@ powers the light only when external power is absent.
 > 0 unconnected items, no clearance/short/via DRC errors, with only the two known
 > warnings (`BT1` library mismatch and the `REF**` YAK logo parity). The schematic text
 > notes, title block and top silkscreen use the current designators and project name
-> (section 3). The exports in `hardware/elm/production/` are still from the unrouted
-> placement snapshot, so they are **not orderable**; regenerate them from the routed
-> board before ordering.
+> (section 3). `hardware/elm/production/` has been regenerated from the routed board
+> with `jlcimport-cli production`: `elm-bom.csv`, `elm-cpl.csv`, `elm-gerbers.zip` and
+> `elm-report.txt`. The production check still reports one error — `U2` (TPS61088-Q1,
+> `C1850341`) is **out of stock** at JLCPCB — plus missing LCSC numbers and placement
+> warnings, so review `elm-report.txt` and resolve `U2` before ordering.
 
 ## 1. Goal
 
@@ -97,12 +99,17 @@ What is **not** in the current design yet:
 
 Also note:
 
-- `hardware/elm/production/` is still from the unrouted placement snapshot: `bom.csv`,
-  `designators.csv`, `positions.csv`, `netlist.ipc` (IPC-D-356), and `elm.zip`
-  (Gerbers, drill files and drill maps). Because the board is now routed and the
-  production package predates the routing, these exports are **not orderable**;
-  regenerate them from the routed board (e.g. with `jlcimport-cli production`, which is
-  not installed in this environment) before ordering.
+- `hardware/elm/production/` has been regenerated from the routed board with
+  `jlcimport-cli production` (5 boards): `elm-bom.csv`, `elm-cpl.csv`,
+  `elm-gerbers.zip` (Gerbers and drill files) and `elm-report.txt` (stock, cost and
+  placement checks). The check reports **1 error**: `U2` TPS61088-Q1 (`C1850341`) is out
+  of stock at JLCPCB's international parts library (stock snapshot 2026-12-20). It also
+  reports 14 warnings: no LCSC part number for `BT1`, `J2`, `J3`, `J4`, `Q1`, `Q2`,
+  `REF**` and `TH1`; estimated placements for `D1` and `Q3`–`Q5`; `LED1` polarity to
+  verify; and `R13` unverified because JLC has no footprint for `C453773`. The package
+  has 22 extended parts (estimated $66 loading fees on 5 boards, parts ≈ $38.18).
+  Resolve `U2` and check the flagged placements in JLC's placement preview before
+  ordering.
 - The KiCad title block now says `Elm`, and the schematic text notes and top silkscreen
   use the current designators: the USB-A socket is `J4`, the output pads are `J2`
   (`VOUT`) and `J3` (`GND`), the protection block is `Q3`–`Q5` with `U4`, the feedback
@@ -496,11 +503,11 @@ no output FET to reuse for the input disconnect.
 - Add `/EN` and `VBAT_SENSE` test pads (470 k top / 1 M bottom from `BAT` is enough).
 - Add mounting holes and check the DPAK keep-out.
 - Clear the remaining silkscreen/lint warnings (reference labels over neighbouring bodies,
-  paste-over-hole warnings), then regenerate `production/` (BOM, positions, netlist,
-  Gerbers/drill `elm.zip`) from the routed board; the current exports match the earlier
-  unrouted placement snapshot and are not orderable yet.
+  paste-over-hole warnings). The production package has been regenerated from the routed
+  board; before ordering, resolve the `U2` out-of-stock error and review the placement
+  warnings in `production/elm-report.txt`.
 - BOM: `J4` USB-A socket, `TH1` NTC, `J2`/`J3` 1 mm² solder pads, the AOD4185 (`Q2`) and
-  its gate-drive parts (`Q1`, `R3`, `R2`, `C1`) are included in `production/bom.csv`; the
+  its gate-drive parts (`Q1`, `R3`, `R2`, `C1`) are included in `production/elm-bom.csv`; the
   legacy upstream `Q5`/`Q6` output switch, `R22`, `R23` and `C32` are removed (the
   current `Q5` is a DMN1004UFV protection FET). `R12`/`R13` (66.5 k / 88.7 k 1 %) and the
   25 V `C17`/`C18` are included. `JP1`/`JP2` are bare-PCB solder jumpers and are excluded
@@ -567,7 +574,8 @@ current-limited supply.
 hardware/elm/                 KiCad 10 project, schematic, PCB, footprints, 3D models
 hardware/elm/tools/           explicit route plan (`route_plan.py`, applied with the workflow router)
 hardware/elm/sim/             SPICE testbenches (ngspice shared library from KiCad)
-hardware/elm/production/      fabrication exports from the unrouted snapshot (regenerate after routing)
+hardware/elm/production/      order files from the routed board: elm-bom.csv, elm-cpl.csv,
+                              elm-gerbers.zip, elm-report.txt
 contrib/minipc-power/         upstream reference design and design notes
 contrib/TP4056-LiPo-charger-with-DW01A-and-FS8205A-MOSFET-protection/
                               TP4056 protection/charger reference
@@ -618,6 +626,6 @@ selectable 5 V / 9 V / 12 V boost output (5 V default) and the battery/charger s
    (battery priority)? The boost is off only while `PG` pulls `/EN` low; with USB absent,
    `R1` pulls `/EN` high and turns the light on. An open `R1` leaves `/EN` undefined.
    Define the desired fault state.
-7. **Production:** regenerate the fabrication package from the current routed schematic/PCB
-   before the first order (the checked-in `production/` files are from the earlier unrouted
-   snapshot).
+7. **Production:** the package in `production/` was regenerated from the routed board,
+   but `U2` is out of stock and several placements / LCSC fields need review
+   (`production/elm-report.txt`) before the first order.

@@ -1,0 +1,84 @@
+JLCPCB production check
+=======================
+66 footprints, 39 unique LCSC parts, 5 boards
+1 errors, 14 warnings
+22 extended parts (each adds a feeder loading fee, est. $66.00 on Economic PCBA): C25096, C25907, C26972, C26985, C29381, C44479, C70465, C123800, C165948, C167216, C167218, C168772, C270615, C270622, C307434, C307451, C316138, C374063, C453773, C555369, C1850341, C46061833
+2 preferred extended parts (no loading fee on Economic assembly): C25767, C25917
+Estimated parts cost: $38.18 (unit prices at order quantity, excl. fees)
+4 placements estimated (loose fit to JLC's footprint, rounded to 90°)
+9 placements unverified (KiCad position/rotation used)
+
+[ERROR] U2: Out of stock
+[WARNING] BT1, J2, J3, J4, Q1, Q2, REF**, TH1: No LCSC part number — JLCPCB will not assemble this part
+[WARNING] D1, Q3, Q4, Q5: Estimated placement: pads don't closely match JLC's footprint; check its position and orientation in JLC's placement preview
+[WARNING] LED1: Polarized part: check its polarity in JLC's placement preview
+[WARNING] R13: Unverified: JLC footprint unavailable (No component found for C453773); using KiCad position/rotation
+
+Ref      Value            LCSC        Stock                      Type          Rot Conf       Notes
+---------------------------------------------------------------------------------------------------
+BT1      BH-18650-PC                  -                                        180 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+C1       10nF             C15195      In stock (4615982)         Basic         270 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C2       100nF            C1525       In stock (28685762)        Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C3       10uF             C15850      In stock (8779402)         Basic         180 high       symmetric 2-terminal part: polarity relies on pad numbering only
+C4       10uF             C15850      In stock (8779402)         Basic           0 high       symmetric 2-terminal part: polarity relies on pad numbering only
+C5       1uF              C15849      In stock (12858972)        Basic          90 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C6       10uF             C15850      In stock (8779402)         Basic           0 high       symmetric 2-terminal part: polarity relies on pad numbering only
+C7       10nF             C15195      In stock (4615982)         Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C8       100nF            C1525       In stock (28685762)        Basic         180 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C9       1uF              C15849      In stock (12858972)        Basic         180 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C10      680pF            C307451     In stock (47126)           Extended      270 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C11      100nF            C1525       In stock (28685762)        Basic          90 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C12      1uF              C15849      In stock (12858972)        Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C13      33pF             C70465      In stock (145502)          Extended      270 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C14      1uF              C15849      In stock (12858972)        Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C15      1uF              C52923      In stock (11796101)        Basic         270 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C16      10uF             C15850      In stock (8779402)         Basic          90 high       symmetric 2-terminal part: polarity relies on pad numbering only
+C17      47uF             C555369     In stock (11473)           Extended       90 high       Extended part (loading fee); symmetric 2-terminal part: polarity relies on pad numbering only
+C18      47uF             C555369     In stock (11473)           Extended       90 high       Extended part (loading fee); symmetric 2-terminal part: polarity relies on pad numbering only
+C19      47nF             C307434     In stock (54973)           Extended        0 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C20      4.7uF            C19666      In stock (3273245)         Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C21      10uF             C15850      In stock (8779402)         Basic          90 high       symmetric 2-terminal part: polarity relies on pad numbering only
+C22      10uF             C19702      In stock (8327594)         Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+C23      100nF            C1525       In stock (28685762)        Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+D1       SMF12A           C123800     In stock (47048)           Extended      270 low        Extended part (loading fee); Estimated placement: pads don't closely match JLC's footprint; check its position and orientation in JLC's placement preview; pads differ from JLC's footprint (RMS 0.25 mm); polarity matched by pin name (anode/cathode or +/-); JLC's side from the + / - marks its footprint draws beside the pads; pads do not match the JLC footprint (wrong package?)
+F1       10A              C44479      In stock (34660)           Extended        0 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+J1       USB-C HRO TYPE-… C165948     In stock (237173)          Extended       90 medium     Extended part (loading fee); Placement solved: pad numbers differ from the JLC footprint; pads matched by position
+J2       VOUT                         -                                          0 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+J3       GND                          -                                          0 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+J4       USB_A                        -                                        270 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+JP1      SolderJumper_2_…             excluded                                                
+JP2      SolderJumper_2_…             excluded                                                
+L1       1uH              C167216     In stock (35295)           Extended      180 high       Extended part (loading fee); symmetric 2-terminal part: polarity relies on pad numbering only
+L2       2.2uH            C167218     In stock (139829)          Extended        0 high       Extended part (loading fee); symmetric 2-terminal part: polarity relies on pad numbering only
+LED1     red              C2286       In stock (9510172)         Basic           0 medium     Polarized part: check its polarity in JLC's placement preview; Placement solved: polarity matched by pin name (anode/cathode or +/-); JLC numbers this part's pads the other way round; paired by polarity instead; JLC's side from the + / - marks its footprint draws beside the pads
+Q1       2N7002                       -                                        270 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+Q2       AOD4185                      -                                        180 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+Q3       DMN1004UFV       C316138     In stock (153)             Extended      270 low        Extended part (loading fee); Estimated placement: pads don't closely match JLC's footprint; check its position and orientation in JLC's placement preview; pads differ from JLC's footprint (RMS 0.57 mm); pad numbers differ between board and JLC footprints; solved angle is not a multiple of 90° from KiCad's; rounded to the nearest step; pads do not match the JLC footprint (wrong package?)
+Q4       DMN1004UFV       C316138     In stock (153)             Extended       90 low        Extended part (loading fee); Estimated placement: pads don't closely match JLC's footprint; check its position and orientation in JLC's placement preview; pads differ from JLC's footprint (RMS 0.57 mm); pad numbers differ between board and JLC footprints; solved angle is not a multiple of 90° from KiCad's; rounded to the nearest step; pads do not match the JLC footprint (wrong package?)
+Q5       DMN1004UFV       C316138     In stock (153)             Extended      270 low        Extended part (loading fee); Estimated placement: pads don't closely match JLC's footprint; check its position and orientation in JLC's placement preview; pads differ from JLC's footprint (RMS 0.57 mm); pad numbers differ between board and JLC footprints; solved angle is not a multiple of 90° from KiCad's; rounded to the nearest step; pads do not match the JLC footprint (wrong package?)
+R1       100k             C25741      In stock (11921533)        Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R2       100k             C25741      In stock (11921533)        Basic         270 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R3       100              C25076      In stock (8594166)         Basic          90 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R4       69.8k            C26985      In stock (53596)           Extended      270 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R5       6.8k             C25917      In stock (769739)          Preferred      90 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R6       28.7k            C26972      In stock (31626)           Extended      270 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R7       267k             C270622     In stock (5854)            Extended        0 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R8       220k             C25767      In stock (357923)          Preferred     270 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R9       69.8k            C26985      In stock (53596)           Extended      270 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R10      249              C25096      In stock (114545)          Extended        0 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R11      470              C25117      In stock (2361032)         Basic           0 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R12      66.5k            C29381      In stock (97831)           Extended        0 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R13      88.7k            C453773     In stock (5286)            Extended        0 unverified Extended part (loading fee); Unverified: JLC footprint unavailable (No component found for C453773); using KiCad position/rotation
+R14      5.23k            C25907      In stock (177482)          Extended      180 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R15      30.9k            C270615     In stock (137465)          Extended      180 medium     Extended part (loading fee); Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R16      1k               C11702      In stock (21303796)        Basic         180 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R17      100              C25076      In stock (8594166)         Basic          90 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R18      10k              C25744      In stock (35750313)        Basic         180 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R19      2k               C4109       In stock (8286671)         Basic         180 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+R20      1M               C26083      In stock (3240757)         Basic         180 medium     Placement solved: symmetric 2-terminal part: polarity relies on pad numbering only; pad positions differ slightly from the JLC footprint
+REF**    YAK                          -                                          0 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+TH1      10k                          -                                        180 unverified No LCSC part number — JLCPCB will not assemble this part; Placement unverified
+U1       CH224Q           C46061833   In stock (15344)           Extended      270 high       Extended part (loading fee)
+U2       TPS61088-Q1      C1850341    Out of stock               Extended       90 medium     Out of stock; Extended part (loading fee); Placement solved: a repeated pad number has a different pad count on each footprint; pad positions differ slightly from the JLC footprint
+U3       BQ25606          C374063     In stock (4151)            Extended      270 medium     Extended part (loading fee); Placement solved: a repeated pad number has a different pad count on each footprint; pad positions differ slightly from the JLC footprint
+U4       HY2113-MB1A      C168772     In stock (1185)            Extended      180 medium     Extended part (loading fee); Placement solved: pad positions differ slightly from the JLC footprint
