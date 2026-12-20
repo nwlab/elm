@@ -4,7 +4,7 @@ Single-cell 18650 emergency lighting module: USB-C input, Li-ion charger with po
 on-board battery protection, and a selectable 5 V / 9 V / 12 V boost (5 V default) that
 powers the light only when external power is absent.
 
-> **Status (2026-12-18):** the schematic is a 5 V derivative of
+> **Status (2026-12-20):** the schematic is a 5 V derivative of
 > [`contrib/minipc-power`](contrib/minipc-power), extended with a solder-jumper feedback
 > selector for 5 V (default), 9 V and 12 V output. Reference designators in this document
 > match the current re-annotated schematic/PCB. The automatic "external power present ->
@@ -18,11 +18,13 @@ powers the light only when external power is absent.
 > component footprints are placed inside the outline (along with the `REF**` YAK logo),
 > including `JP1`/`JP2` and `R12`/`R13` for output selection, and all 65 reference
 > designators are visible on the silkscreen (0.8 mm high / 0.10 mm stroke; order with
-> JLCPCB high-precision silkscreen), but the board is **not routed**. The schematic text
+> JLCPCB high-precision silkscreen). The board is **routed** (`hardware/elm/tools/route_plan.py`):
+> 0 unconnected items, no clearance/short/via DRC errors, with only the two known
+> warnings (`BT1` library mismatch and the `REF**` YAK logo parity). The schematic text
 > notes, title block and top silkscreen use the current designators and project name
-> (section 3). The exports in `hardware/elm/production/` have been regenerated from the
-> current schematic/PCB, but with the board unrouted they are not ready to order;
-> regenerate them again after routing and DRC cleanup.
+> (section 3). The exports in `hardware/elm/production/` are still from the unrouted
+> placement snapshot, so they are **not orderable**; regenerate them from the routed
+> board before ordering.
 
 ## 1. Goal
 
@@ -78,13 +80,14 @@ What is in the current schematic/PCB:
 - 65 component placements (66 board footprints including the `REF**` YAK logo), 239
   net-assigned pads (283 pads total), 42 multi-pin nets, 79.2 x 22.4 mm outline, 1.6 mm,
   4 layers;
-- placed but **not routed**: the current DRC reports 154 unconnected items and two warnings
-  — a `lib_footprint_mismatch` warning on `BT1` and an `extra_footprint` (schematic-parity)
-  warning for the `REF**` YAK logo — with no clearance or shorting errors; courtyard checks
-  are set to ignore in the project settings. The `board_lint.py` audit additionally flags
-  three reference labels over neighbouring bodies (`R15` over `Q1`, `C20` over `U3`, `TH1`
-  over `BT1`), paste-over-hole warnings on `U2`, `U3` and `J4`, and missing 3D models for
-  `F1`, `J2` and `J3`. The `BT1` `+` polarity mark was moved clear of its pad.
+- routed on 4 layers: DRC reports **0 unconnected items**, 0 clearance/short/via errors
+  and two known warnings — a `lib_footprint_mismatch` warning on `BT1` (match excluded)
+  and an `extra_footprint` (schematic-parity) warning for the `REF**` YAK logo; ERC is
+  clean, and courtyard checks are set to ignore in the project settings. The
+  `board_lint.py` audit additionally flags three reference labels over neighbouring
+  bodies (`R15` over `Q1`, `C20` over `U3`, `TH1` over `BT1`), paste-over-hole warnings
+  on `U2`, `U3` and `J4`, and missing 3D models for `F1`, `J2` and `J3`. The `BT1` `+`
+  polarity mark was moved clear of its pad.
 
 What is **not** in the current design yet:
 
@@ -94,11 +97,12 @@ What is **not** in the current design yet:
 
 Also note:
 
-- `hardware/elm/production/` matches the current schematic/PCB: `bom.csv`,
+- `hardware/elm/production/` is still from the unrouted placement snapshot: `bom.csv`,
   `designators.csv`, `positions.csv`, `netlist.ipc` (IPC-D-356), and `elm.zip`
-  (Gerbers, drill files and drill maps). Because the board is still unrouted (154
-  unconnected items), these exports are not orderable; regenerate them after routing
-  and clearing DRC.
+  (Gerbers, drill files and drill maps). Because the board is now routed and the
+  production package predates the routing, these exports are **not orderable**;
+  regenerate them from the routed board (e.g. with `jlcimport-cli production`, which is
+  not installed in this environment) before ordering.
 - The KiCad title block now says `Elm`, and the schematic text notes and top silkscreen
   use the current designators: the USB-A socket is `J4`, the output pads are `J2`
   (`VOUT`) and `J3` (`GND`), the protection block is `Q3`–`Q5` with `U4`, the feedback
@@ -106,7 +110,8 @@ Also note:
 - The PCB placement is **done**: all 65 component footprints sit inside the 79.2 x 22.4 mm
   `Edge.Cuts` rectangle (plus the `REF**` YAK logo); only the `J1` USB-C mouth overhangs
   the right edge, by design, and the `J4` USB-A body sits just inside the left edge. The
-  board is **not routed**; route it and clear DRC before fabrication.
+  board is **routed** and DRC-clean (0 unconnected items); see section 7 for the layer
+  plan and `hardware/elm/tools/route_plan.py` for the reproducible copper plan.
 
 ## 4. Architecture
 
@@ -329,6 +334,15 @@ needed; there are no `BAT+`/`BAT-` test pads any more.
   Размер 78 х 20 х 21 мм.
 - 4 layers, JLCPCB `JLC04161H-7628` stackup.
 - All components on the top side; the 18650 holder and the NTC (`TH1`) on the bottom side.
+- Routing is **done** and generated by `hardware/elm/tools/route_plan.py`: `In1.Cu` is a
+  solid GND plane, `In2.Cu` a solid VSYS plane, `F.Cu` carries the parts, local power
+  tracks, switch nodes and signals plus a GND pour, and `B.Cu` carries a GND pour, the
+  long power lanes (`BAT`, `/BAT+`, `/BAT-`) and slow signals (`/FB`, `/EN`, TS, CC).
+  Switch nodes (`U2`/`L1`, `U3`/`L2`) stay on short/wide `F.Cu` copper; `/FB`, `/FB_SEL`,
+  `/FB_12`, `/EN`, TS and CC traces are kept away from them; the `Q2` gate loop is short;
+  `BAT`, `/BAT+`, `/BAT-`, VSYS and VOUT use wide tracks and multiple vias; ground
+  stitching vias tie the `F.Cu`/`B.Cu` pours to `In1.Cu`. DRC has 0 unconnected items
+  and no clearance/short/via errors; only the two known warnings above remain.
 - The placement is **done**: 65 component footprints (66 board footprints including the
   `REF**` YAK logo). The original 61-footprint placement was weighted-HPWL optimised with
   the connectors fixed; the four selector parts were added in free top-side space. The
@@ -481,10 +495,10 @@ no output FET to reuse for the input disconnect.
 
 - Add `/EN` and `VBAT_SENSE` test pads (470 k top / 1 M bottom from `BAT` is enough).
 - Add mounting holes and check the DPAK keep-out.
-- Route the board (currently 154 unconnected items, including the new `JP1`/`JP2`/`R12`/
-  `R13` connections), clear the silkscreen/lint warnings, re-run DRC until clean, then
-  regenerate `production/` (BOM, positions, netlist, `elm.zip`) from the finished board;
-  the current exports match the placed but unrouted board and are not orderable yet.
+- Clear the remaining silkscreen/lint warnings (reference labels over neighbouring bodies,
+  paste-over-hole warnings), then regenerate `production/` (BOM, positions, netlist,
+  Gerbers/drill `elm.zip`) from the routed board; the current exports match the earlier
+  unrouted placement snapshot and are not orderable yet.
 - BOM: `J4` USB-A socket, `TH1` NTC, `J2`/`J3` 1 mm² solder pads, the AOD4185 (`Q2`) and
   its gate-drive parts (`Q1`, `R3`, `R2`, `C1`) are included in `production/bom.csv`; the
   legacy upstream `Q5`/`Q6` output switch, `R22`, `R23` and `C32` are removed (the
@@ -551,8 +565,9 @@ current-limited supply.
 
 ```text
 hardware/elm/                 KiCad 10 project, schematic, PCB, footprints, 3D models
+hardware/elm/tools/           explicit route plan (`route_plan.py`, applied with the workflow router)
 hardware/elm/sim/             SPICE testbenches (ngspice shared library from KiCad)
-hardware/elm/production/      fabrication exports: BOM, positions, IPC netlist, Gerbers (regenerate after routing)
+hardware/elm/production/      fabrication exports from the unrouted snapshot (regenerate after routing)
 contrib/minipc-power/         upstream reference design and design notes
 contrib/TP4056-LiPo-charger-with-DW01A-and-FS8205A-MOSFET-protection/
                               TP4056 protection/charger reference
@@ -603,5 +618,6 @@ selectable 5 V / 9 V / 12 V boost output (5 V default) and the battery/charger s
    (battery priority)? The boost is off only while `PG` pulls `/EN` low; with USB absent,
    `R1` pulls `/EN` high and turns the light on. An open `R1` leaves `/EN` undefined.
    Define the desired fault state.
-7. **Production:** regenerate the fabrication package from the current schematic/PCB
-   before the first order.
+7. **Production:** regenerate the fabrication package from the current routed schematic/PCB
+   before the first order (the checked-in `production/` files are from the earlier unrouted
+   snapshot).
