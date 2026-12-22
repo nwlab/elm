@@ -6859,6 +6859,16 @@
 	)
 	(wire
 		(pts
+			(xy 57.15 123.19) (xy 60.96 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12117bec-997a-4bfe-be90-56c55132c09a")
+	)
+	(wire
+		(pts
 			(xy 170.18 64.77) (xy 170.18 76.2)
 		)
 		(stroke
@@ -6959,6 +6969,16 @@
 	)
 	(wire
 		(pts
+			(xy 60.96 132.08) (xy 60.96 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d278d32-cbf1-4de1-9a53-f723fdc51ed3")
+	)
+	(wire
+		(pts
 			(xy 105.41 220.98) (xy 95.25 220.98)
 		)
 		(stroke
@@ -7056,6 +7076,16 @@
 			(type default)
 		)
 		(uuid "2d50236a-df7a-4540-9c50-378c2788d307")
+	)
+	(wire
+		(pts
+			(xy 60.96 123.19) (xy 60.96 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fe761d8-7c3e-4b43-bf7e-9199761c4ae0")
 	)
 	(wire
 		(pts
@@ -7576,6 +7606,16 @@
 			(type default)
 		)
 		(uuid "799fee42-384f-5e80-9b5c-ec19a39a43f1")
+	)
+	(wire
+		(pts
+			(xy 57.15 132.08) (xy 60.96 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80d5cdd8-a769-4ecb-8135-38bafd140a1d")
 	)
 	(wire
 		(pts
@@ -9464,6 +9504,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x01_Pin")
+		(at 52.07 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "1716e37b-de81-4ea6-a0ad-d96c4bbb9d4e")
+		(property "Reference" "J5"
+			(at 52.832 125.476 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIN"
+			(at 49.53 125.476 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWire-1sqmm_1x01_D1.4mm_OD3.9mm"
+			(at 52.07 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 52.07 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 52.07 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0788aba3-6589-41e6-a3d4-d705885610a5")
+		)
+		(instances
+			(project "elm"
+				(path "/40df2a88-3eae-4255-a1df-48e0fea9e2d5"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "minipc:HY2113")
 		(at 344.17 82.55 0)
 		(unit 1)
@@ -10062,7 +10178,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C400894"
 			(at 50.8 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -10098,9 +10214,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "231fe0fa-774e-4d63-8092-e1bbaa9339b7")
 		(property "Reference" "J4"
@@ -10123,7 +10239,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_A_Receptacle_GCT_USB1046"
+		(property "Footprint" "Library:USB_A_Receptacle_GCT_USB1046_NoPasteSH"
 			(at 248.92 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -11341,9 +11457,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3a180023-686c-4517-ad51-63bb3043666b")
@@ -11423,9 +11539,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "3c009806-75f7-488b-b8b6-aa0b687838c2")
 		(property "Reference" "J2"
@@ -12551,7 +12667,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/2n7002-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C8545.pdf"
 			(at 53.34 213.36 0)
 			(hide yes)
 			(show_name no)
@@ -12591,6 +12707,7 @@
 				)
 			)
 		)
+		(property "LCSC" "C8545")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15322,9 +15439,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "9d466a08-af78-4cea-ab84-69686d268d2b")
 		(property "Reference" "J3"
@@ -15690,9 +15807,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9fa176b5-0abd-46ec-891e-044bdc010d45")
@@ -15921,6 +16038,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 60.96 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a6046df8-52c9-4e8c-9cec-dd1f9a15f160")
+		(property "Reference" "#PWR055"
+			(at 60.96 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 60.96 118.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 60.96 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2058f07b-94eb-46ac-8ae2-ab47e7e022da")
+		)
+		(instances
+			(project "elm"
+				(path "/40df2a88-3eae-4255-a1df-48e0fea9e2d5"
+					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 170.18 97.79 0)
 		(unit 1)
@@ -16127,7 +16321,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias"
+		(property "Footprint" "Library:Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias_PasteClear"
 			(at 210.82 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -17393,6 +17587,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Conn_01x01_Pin")
+		(at 52.07 132.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d1951fd9-fc46-4bc1-8425-c2490e6ba12d")
+		(property "Reference" "J6"
+			(at 52.832 130.302 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 49.276 130.302 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWire-1sqmm_1x01_D1.4mm_OD3.9mm"
+			(at 52.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 52.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 52.07 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "83d3558f-4e9d-40e5-b28a-4fafac2fb320")
+		)
+		(instances
+			(project "elm"
+				(path "/40df2a88-3eae-4255-a1df-48e0fea9e2d5"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 133.35 237.49 0)
 		(unit 1)
@@ -18127,9 +18397,9 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(in_pos_files yes)
+		(in_pos_files no)
 		(dnp no)
 		(uuid "e12b113f-55ca-4bbb-8844-b92e5960ba2e")
 		(property "Reference" "J1"
@@ -18449,6 +18719,84 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 60.96 133.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e66d8b3e-4f10-486d-afa9-e7490393fd7c")
+		(property "Reference" "#PWR054"
+			(at 60.96 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 60.96 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60.96 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 60.96 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7c05a0c9-9071-4a23-b1b7-f249d6551514")
+		)
+		(instances
+			(project "elm"
+				(path "/40df2a88-3eae-4255-a1df-48e0fea9e2d5"
+					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 180.34 88.9 0)
 		(unit 1)
 		(body_style 1)
@@ -18636,7 +18984,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:Texas_VQFN-RHL-20_ThermalVias"
+		(property "Footprint" "Library:Texas_VQFN-RHL-20_ThermalVias_PasteClear"
 			(at 116.84 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -18672,7 +19020,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C1850341"
+		(property "LCSC" "C1850351"
 			(at 116.84 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -18888,7 +19236,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C453773.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25922.pdf"
 			(at 208.28 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -18910,7 +19258,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C453773"
+		(property "LCSC" "C25922"
 			(at 208.28 273.05 0)
 			(hide yes)
 			(show_name no)

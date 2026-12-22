@@ -4,7 +4,7 @@ Single-cell 18650 emergency lighting module: USB-C input, Li-ion charger with po
 on-board battery protection, and a selectable 5 V / 9 V / 12 V boost (5 V default) that
 powers the light only when external power is absent.
 
-> **Status (2026-12-20):** the schematic is a 5 V derivative of
+> **Status (2026-12-22):** the schematic is a 5 V derivative of
 > [`contrib/minipc-power`](contrib/minipc-power), extended with a solder-jumper feedback
 > selector for 5 V (default), 9 V and 12 V output. Reference designators in this document
 > match the current re-annotated schematic/PCB. The automatic "external power present ->
@@ -14,19 +14,23 @@ powers the light only when external power is absent.
 > default 5 V setting**; use `J2`/`J3` at 9 V or 12 V. The legacy upstream `Q5`/`Q6` output
 > switch (CSD25404Q3/2N7002) has been removed, so the boost's own `EN` pin does the
 > switching. The **AOD4185** boost-input disconnect (`Q2`) is now **implemented** in the
-> schematic and the PCB, driven by `Q1` from the same `/EN` net (section 8.2). All 65
+> schematic and the PCB, driven by `Q1` from the same `/EN` net (section 8.2). All 67
 > component footprints are placed inside the outline (along with the `REF**` YAK logo),
-> including `JP1`/`JP2` and `R12`/`R13` for output selection, and all 65 reference
-> designators are visible on the silkscreen (0.8 mm high / 0.10 mm stroke; order with
-> JLCPCB high-precision silkscreen). The board is **routed** (`hardware/elm/tools/route_plan.py`):
-> 0 unconnected items, no clearance/short/via DRC errors, with only the two known
-> warnings (`BT1` library mismatch and the `REF**` YAK logo parity). The schematic text
-> notes, title block and top silkscreen use the current designators and project name
-> (section 3). `hardware/elm/production/` has been regenerated from the routed board
-> with `jlcimport-cli production`: `elm-bom.csv`, `elm-cpl.csv`, `elm-gerbers.zip` and
-> `elm-report.txt`. The production check still reports one error — `U2` (TPS61088-Q1,
-> `C1850341`) is **out of stock** at JLCPCB — plus missing LCSC numbers and placement
-> warnings, so review `elm-report.txt` and resolve `U2` before ordering.
+> including `JP1`/`JP2` and `R12`/`R13` for output selection, and all 67 reference
+> designators are visible on the silkscreen (66 on `F.Silkscreen`, `BT1` on `B.Silkscreen`;
+> 0.8 mm high / 0.10 mm stroke; order with JLCPCB high-precision silkscreen). The PCB
+> placement and silkscreen reference layout are cleaned up: no labels overlap other
+> bodies, courtyards or each other, the `VOUT SEL` legend is in the bottom-right free
+> zone, and the `REF**` YAK logo is restored on `F.Silkscreen`. The board is **routed**
+> (`hardware/elm/tools/route_plan.py`): 0 unconnected items, no clearance/short/via DRC
+> errors, schematic parity clean, with only the known `BT1` library-mismatch warning. The
+> schematic text notes, title block and top silkscreen use the current designators and
+> project name (section 3). `hardware/elm/production/` has been regenerated from the
+> routed board with `jlcimport-cli production`: `elm-bom.csv`, `elm-cpl.csv`,
+> `elm-gerbers.zip` and `elm-report.txt`. The production check still reports one error —
+> `U2` (TPS61088-Q1, `C1850351`) is **out of stock** at JLCPCB (snapshot 2026-12-22) — plus
+> `D1`/`Q2` estimated-placement warnings, so review `elm-report.txt` and resolve `U2`
+> before ordering.
 
 ## 1. Goal
 
@@ -77,19 +81,20 @@ What is in the current schematic/PCB:
   `Q1` 2N7002 gate driver, `R3` 100 R, `R2` 100 k and `C1` 10 nF (section 8.2);
 - `J4` USB-A socket as the main 5 V output (USB-safe only with the default 5 V setting),
   plus `VOUT` / `GND` solder pads `J2` / `J3` (1 mm² each, wires soldered) as the output
-  alternative and the only recommended connection at 9 V / 12 V;
+  alternative and the only recommended connection at 9 V / 12 V, and input solder pads
+  `J5` (`VIN`, on `VBUS`) / `J6` (`GND`);
 - charge-status LED, and a 10 k NTC (`TH1`, 1206 on the bottom side under the cell);
-- 65 component placements (66 board footprints including the `REF**` YAK logo), 239
+- 67 component placements (68 board footprints including the `REF**` YAK logo), 241
   net-assigned pads (283 pads total), 42 multi-pin nets, 79.2 x 22.4 mm outline, 1.6 mm,
   4 layers;
 - routed on 4 layers: DRC reports **0 unconnected items**, 0 clearance/short/via errors
-  and two known warnings — a `lib_footprint_mismatch` warning on `BT1` (match excluded)
-  and an `extra_footprint` (schematic-parity) warning for the `REF**` YAK logo; ERC is
-  clean, and courtyard checks are set to ignore in the project settings. The
-  `board_lint.py` audit additionally flags three reference labels over neighbouring
-  bodies (`R15` over `Q1`, `C20` over `U3`, `TH1` over `BT1`), paste-over-hole warnings
-  on `U2`, `U3` and `J4`, and missing 3D models for `F1`, `J2` and `J3`. The `BT1` `+`
-  polarity mark was moved clear of its pad.
+  and one known warning — a `lib_footprint_mismatch` warning on `BT1` (match excluded);
+  schematic parity is clean, ERC is clean, and courtyard checks are set to ignore in the
+  project settings. The `board_lint.py` audit reports 0 problems (2 informational notes on
+  exposed-pad paste coverage for `U2`/`U3`), the reference labels and top silkscreen
+  legends are clear of neighbouring bodies and each other, and the `REF**` YAK logo is
+  restored on `F.Silkscreen` with its reference hidden and excluded from BOM/position
+  files. The `BT1` `+` polarity mark was moved clear of its pad.
 
 What is **not** in the current design yet:
 
@@ -102,19 +107,19 @@ Also note:
 - `hardware/elm/production/` has been regenerated from the routed board with
   `jlcimport-cli production` (5 boards): `elm-bom.csv`, `elm-cpl.csv`,
   `elm-gerbers.zip` (Gerbers and drill files) and `elm-report.txt` (stock, cost and
-  placement checks). The check reports **1 error**: `U2` TPS61088-Q1 (`C1850341`) is out
-  of stock at JLCPCB's international parts library (stock snapshot 2026-12-20). It also
-  reports 14 warnings: no LCSC part number for `BT1`, `J2`, `J3`, `J4`, `Q1`, `Q2`,
-  `REF**` and `TH1`; estimated placements for `D1` and `Q3`–`Q5`; `LED1` polarity to
-  verify; and `R13` unverified because JLC has no footprint for `C453773`. The package
-  has 22 extended parts (estimated $66 loading fees on 5 boards, parts ≈ $38.18).
-  Resolve `U2` and check the flagged placements in JLC's placement preview before
-  ordering.
+  placement checks). The check reports **1 error**: `U2` TPS61088-Q1 (`C1850351`) is out
+  of stock at JLCPCB's international parts library (stock snapshot 2026-12-22). It also
+  reports 2 warnings: estimated placements for `D1` and `Q2`. The package has 22 extended
+  parts (estimated $66 loading fees on 5 boards, parts ≈ $77.25) and 2 preferred extended
+  parts. Resolve `U2` and check the flagged placements in JLC's placement preview before
+  ordering. The BOM/CPL exclude the non-assembled parts (`BT1`, `TH1`, `J1`, `J4`,
+  `J2`/`J3`, `J5`/`J6`, `JP1`/`JP2` and the `REF**` YAK logo).
 - The KiCad title block now says `Elm`, and the schematic text notes and top silkscreen
   use the current designators: the USB-A socket is `J4`, the output pads are `J2`
-  (`VOUT`) and `J3` (`GND`), the protection block is `Q3`–`Q5` with `U4`, the feedback
-  ladder is `R8`/`R9`/`R12`/`R13`, and the NTC divider is `R14`/`R15`.
-- The PCB placement is **done**: all 65 component footprints sit inside the 79.2 x 22.4 mm
+  (`VOUT`) and `J3` (`GND`), the input pads are `J5` (`VIN`) and `J6` (`GND`), the
+  protection block is `Q3`–`Q5` with `U4`, the feedback ladder is `R8`/`R9`/`R12`/`R13`,
+  and the NTC divider is `R14`/`R15`.
+- The PCB placement is **done**: all 67 component footprints sit inside the 79.2 x 22.4 mm
   `Edge.Cuts` rectangle (plus the `REF**` YAK logo); only the `J1` USB-C mouth overhangs
   the right edge, by design, and the `J4` USB-A body sits just inside the left edge. The
   board is **routed** and DRC-clean (0 unconnected items); see section 7 for the layer
@@ -247,7 +252,7 @@ formed by `R9` = 69.8 k plus the jumper-selected resistors `R12` = 66.5 k and
 - The jumpers are `Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm` footprints (bare PCB
   pads, excluded from BOM and position files, `allow_soldermask_bridges`). `R12`/`R13` are
   1 % 0402 parts: `R12` 66.5 k (UNI-ROYAL `0402WGF6652TCE`, LCSC `C29381`), `R13` 88.7 k
-  (FH `RC-02K8872FT`, LCSC `C453773`).
+  (UNI-ROYAL `0402WGF8872TCE`, LCSC `C25922`).
 - With 1 % resistors and the TPS61088-Q1 maximum `VREF` (1.222 V), the worst-case 12 V
   setting is about 12.37 V, below the 12.7 V minimum OVP threshold and inside the TPS61088-Q1
   recommended output range (4.5–12.6 V). This still needs bench verification.
@@ -349,30 +354,34 @@ needed; there are no `BAT+`/`BAT-` test pads any more.
   `/FB_12`, `/EN`, TS and CC traces are kept away from them; the `Q2` gate loop is short;
   `BAT`, `/BAT+`, `/BAT-`, VSYS and VOUT use wide tracks and multiple vias; ground
   stitching vias tie the `F.Cu`/`B.Cu` pours to `In1.Cu`. DRC has 0 unconnected items
-  and no clearance/short/via errors; only the two known warnings above remain.
-- The placement is **done**: 65 component footprints (66 board footprints including the
+  and no clearance/short/via errors; only the `BT1` library-mismatch warning remains, and
+  schematic parity is clean.
+- The placement is **done**: 67 component footprints (68 board footprints including the
   `REF**` YAK logo). The original 61-footprint placement was weighted-HPWL optimised with
-  the connectors fixed; the four selector parts were added in free top-side space. The
-  boost (`U2`, `L1`, the `BOOST_VIN` caps, `Q2`/`Q1` and the gate network) is in the left
-  half next to the `VOUT` output (`J4`, `J2`); the USB-C input, TVS, PD sink and charger
-  (`U3`, `L2`, VBUS/PMID caps) are in the middle-right next to `J1`; the low-side
-  protection FETs `Q3`–`Q5` and `U4` run along the bottom edge next to `BAT-`; the fuse
-  `F1` sits next to `BAT+`; `R17`/`R19`/`C23` sit between `U4` and the FETs, and the `Q3`
-  gate divider `R18`/`R20` sits in a row below `Q3` at `y = 55.0 mm` with the two
-  `Net-(Q3-G)` pads facing each other across a 0.85 mm gap. `L1` and `L2` share the same
-  `y = 40.65 mm` axis; `Q4` and `Q5` share `y = 54.1 mm` with `Q4` rotated 180° so its
-  source pads face `Q3` and its drain tab faces `Q5`, keeping both shared power nodes
-  short; `Q3` sits above and to the right at `(117.0, 52.175)`. No courtyards overlap; the
-  tightest gaps are about 0.02–0.03 mm (`Q1`/`Q2`, `C16`/`L2`, `R7`/`U2`), and all parts
-  are inside the outline (except the `J1` mouth).
-- All 65 reference designators are visible: 63 on `F.Silkscreen` and `BT1`/`TH1` on
-  `B.Silkscreen`, at 0.8 mm text height and 0.10 mm stroke. This is below JLCPCB's standard
-  1.0 mm / 0.15 mm silkscreen minimum, so order the board with the high-precision
-  silkscreen option (minimum 0.8 mm height / 0.10 mm stroke); the project DRC minimum text
-  thickness is set to 0.10 mm to match. The current `board_lint.py` check flags three
-  reference labels over the bodies of neighbouring parts (`R15` over `Q1`, `C20` over
-  `U3`, `TH1` over `BT1`) and some labels intrude into adjacent courtyards; clean these
-  up in the silkscreen pass before fabrication.
+  the connectors fixed; the selector parts and input solder pads were added afterward in
+  free top-side space. The boost (`U2`, `L1`, the `BOOST_VIN` caps, `Q2`/`Q1` and the
+  gate network) is in the left half next to the `VOUT` output (`J4`, `J2`); the USB-C
+  input, TVS, PD sink and charger (`U3`, `L2`, VBUS/PMID caps) are in the middle-right
+  next to `J1`; the low-side protection FETs `Q3`–`Q5` and `U4` run along the bottom edge
+  next to `BAT-`; the fuse `F1` sits next to `BAT+`; `R17`/`R19`/`C23` sit between `U4`
+  and the FETs, and the `Q3` gate divider `R18`/`R20` sits in a row below `Q3` at
+  `y = 55.0 mm` with the two `Net-(Q3-G)` pads facing each other across a 0.85 mm gap.
+  `L1` and `L2` share the same `y = 40.65 mm` axis; `Q4` and `Q5` share `y = 54.1 mm`
+  with `Q4` rotated 180° so its source pads face `Q3` and its drain tab faces `Q5`,
+  keeping both shared power nodes short; `Q3` sits above and to the right at
+  `(117.0, 52.175)`. No courtyards overlap; the tightest gaps are about 0.02–0.03 mm
+  (`Q1`/`Q2`, `C16`/`L2`, `R7`/`U2`), and all parts are inside the outline (except the
+  `J1` mouth).
+- All 67 reference designators are visible: 66 on `F.Silkscreen` (including `TH1`,
+  `J5`/`J6`) and `BT1` on `B.Silkscreen`, at 0.8 mm text height and 0.10 mm stroke. This
+  is below JLCPCB's standard 1.0 mm / 0.15 mm silkscreen minimum, so order the board with
+  the high-precision silkscreen option (minimum 0.8 mm height / 0.10 mm stroke); the
+  project DRC minimum text thickness is set to 0.10 mm to match. The silkscreen placement
+  pass is complete: every label is clear of other component bodies, courtyards, pads and
+  neighbouring labels (0 `board_lint.py` problems), the `ELM 2027`/`DIANA` text is kept,
+  the `VOUT SEL` legend sits in the bottom-right free zone, and the `REF**` YAK logo is
+  restored on `F.Silkscreen` with hidden reference/value fields and excluded from
+  BOM/position outputs.
 - `J1` is at the right edge with the mouth overhanging it, so the USB-C cable exits to the
   right. The `BT1` `BAT-` through-hole pad at `(127.845, 46.6)` under the `J1` shell is
   **intentional**; keep the top-side solder fillet low so the shell still clears the joint.
@@ -502,17 +511,16 @@ no output FET to reuse for the input disconnect.
 
 - Add `/EN` and `VBAT_SENSE` test pads (470 k top / 1 M bottom from `BAT` is enough).
 - Add mounting holes and check the DPAK keep-out.
-- Clear the remaining silkscreen/lint warnings (reference labels over neighbouring bodies,
-  paste-over-hole warnings). The production package has been regenerated from the routed
-  board; before ordering, resolve the `U2` out-of-stock error and review the placement
+- The silkscreen reference placement and legend cleanup is done (`board_lint.py`: 0
+  problems, 2 informational notes on `U2`/`U3` exposed-pad paste coverage). The
+  production package has been regenerated from the routed board; before ordering,
+  resolve the `U2` out-of-stock error and review the `D1`/`Q2` estimated-placement
   warnings in `production/elm-report.txt`.
-- BOM: `J4` USB-A socket, `TH1` NTC, `J2`/`J3` 1 mm² solder pads, the AOD4185 (`Q2`) and
-  its gate-drive parts (`Q1`, `R3`, `R2`, `C1`) are included in `production/elm-bom.csv`; the
-  legacy upstream `Q5`/`Q6` output switch, `R22`, `R23` and `C32` are removed (the
-  current `Q5` is a DMN1004UFV protection FET). `R12`/`R13` (66.5 k / 88.7 k 1 %) and the
-  25 V `C17`/`C18` are included. `JP1`/`JP2` are bare-PCB solder jumpers and are excluded
-  from BOM/position outputs, as is the `REF**` YAK logo. The AOD4185 and 2N7002 LCSC
-  codes, plus those for `BT1`, `J2`, `J3`, `J4` and `TH1`, are still blank.
+- BOM: `Q1` (`C8545`), `Q2` (`C400894`) and `R13` (`C25922`) LCSC codes are populated.
+  `BT1`, `TH1`, `J1`, `J2`, `J3`, `J4`, `J5`, `J6`, `JP1`, `JP2` and the `REF**` YAK
+  logo are excluded from the assembly BOM/CPL. The legacy upstream `Q5`/`Q6` output
+  switch, `R22`, `R23` and `C32` are removed (the current `Q5` is a DMN1004UFV protection
+  FET). `R12`/`R13` (66.5 k / 88.7 k 1 %) and the 25 V `C17`/`C18` are included.
 - Verify the 1.44 A charge current against the chosen cell's datasheet. `R11` sets it;
   scale `R11` if the cell is rated below ~1 A charge.
 - Confirm the NTC `TH1` is fitted (it is on the board); if it is left unpopulated, the
@@ -627,5 +635,5 @@ selectable 5 V / 9 V / 12 V boost output (5 V default) and the battery/charger s
    `R1` pulls `/EN` high and turns the light on. An open `R1` leaves `/EN` undefined.
    Define the desired fault state.
 7. **Production:** the package in `production/` was regenerated from the routed board,
-   but `U2` is out of stock and several placements / LCSC fields need review
+   but `U2` is out of stock and the `D1`/`Q2` placement estimates need review
    (`production/elm-report.txt`) before the first order.

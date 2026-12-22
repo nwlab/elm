@@ -1,0 +1,8 @@
+{
+  "assembler": "JLCPCB",
+  "region": "global",
+  "boards": 5,
+  "attrition_pct": 10,
+  "min_stock": 0,
+  "exceptions": []
+}

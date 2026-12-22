@@ -1,0 +1,419 @@
+(footprint "USB_A_Receptacle_GCT_USB1046_NoPasteSH"
+	(layer "F.Cu")
+	(at 0 0)
+	(descr "GCT USB1046, USB Type A, https://gct.co/files/drawings/usb1046.pdf")
+	(tags "USB SMD Type-A Receptacle Right Angle")
+	(property "Reference" "REF**"
+		(at -7.362295 -0.994048 0)
+		(layer "F.SilkS")
+		(uuid "7ac6461d-ceed-4189-a511-fcb23bf8843b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "USB_A_Receptacle_GCT_USB1046_NoPasteSH"
+		(at 0 8.5 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "57ca9be3-e27c-4c47-a221-d6d26e59fd5e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 270)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb4eea6c-3f19-468a-a5a9-c96bd53fbce6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "USB Type A connector"
+		(at 0 0 270)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8934f54e-342a-4a55-b059-9fe0981b344b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property ki_fp_filters "USB*")
+	(units
+		(unit
+			(name "A")
+			(pins "SH" "4" "1" "3" "2")
+		)
+	)
+	(attr smd exclude_from_bom exclude_from_pos_files)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -6.58 -1.84)
+		(end -6.58 5.25)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2243f0df-4d1c-45de-a2a2-eb1711dd75fa")
+	)
+	(fp_line
+		(start 6.58 -1.84)
+		(end 6.58 5.25)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f2f9c9bd-eeb6-4ab1-9235-d9d716e7282a")
+	)
+	(fp_line
+		(start -6.58 -6.91)
+		(end -6.58 -5.26)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6ef54eea-f7e2-4948-b22a-b8c989624ee2")
+	)
+	(fp_line
+		(start -4.41 -6.91)
+		(end -6.58 -6.91)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "9f4f72db-b2d5-4295-a584-3af275b137a7")
+	)
+	(fp_line
+		(start -4.41 -6.91)
+		(end -4.41 -8.75)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "eb3f1579-0e1b-4435-8d9c-7e17470ce73c")
+	)
+	(fp_line
+		(start 4.41 -6.91)
+		(end 6.58 -6.91)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "eec04273-b397-4c05-b90e-04f730809d64")
+	)
+	(fp_line
+		(start 6.58 -6.91)
+		(end 6.58 -5.26)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ea859b64-a3fc-494c-a7eb-6f5fb6a32479")
+	)
+	(fp_line
+		(start -5 5.45)
+		(end 5 5.45)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "2b2502ac-3030-4b58-8c07-9aa23d3c59f6")
+	)
+	(fp_line
+		(start -7.75 7.23)
+		(end 7.75 7.23)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a0f83551-4781-4895-bdc2-1365506a68af")
+	)
+	(fp_line
+		(start -7.75 5.43)
+		(end -7.75 7.23)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "10cf16a3-1df3-453b-b4d7-f87086dc6931")
+	)
+	(fp_line
+		(start -7.5 5.43)
+		(end -7.75 5.43)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "dd8ca391-ec14-482b-ac20-2e9d7ce44ae6")
+	)
+	(fp_line
+		(start -7.5 5.43)
+		(end -7.5 -9.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2f12e01d-531d-4854-96ee-990358a5da28")
+	)
+	(fp_line
+		(start 7.5 5.43)
+		(end 7.75 5.43)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "9a631763-d232-40b7-81fc-590b8fa1febd")
+	)
+	(fp_line
+		(start 7.5 5.43)
+		(end 7.5 -9.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "31d949f4-cdd7-43c1-8b92-d2b1d45f7c2f")
+	)
+	(fp_line
+		(start 7.75 5.43)
+		(end 7.75 7.23)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "F.CrtYd")
+		(uuid "c9e4eca7-c562-43a2-a153-8573612f70a8")
+	)
+	(fp_line
+		(start -7.5 -9.25)
+		(end 7.5 -9.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d8c6cfba-5f3a-4f97-b4df-3010a90068f0")
+	)
+	(fp_line
+		(start -7.25 6.73)
+		(end 7.25 6.73)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "32895e7f-9609-4364-b644-0b7230a6a7ef")
+	)
+	(fp_line
+		(start 7.25 6.73)
+		(end 7.25 5.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ee2b596c-31d9-40bc-ae23-c77553951a56")
+	)
+	(fp_line
+		(start -7.25 5.93)
+		(end -7.25 6.73)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "86116640-ab9a-4853-a164-ade098359add")
+	)
+	(fp_line
+		(start -6.4 5.93)
+		(end -7.25 5.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "c22499ce-d762-4d67-b29a-8b27f74ec22b")
+	)
+	(fp_line
+		(start 6.4 5.93)
+		(end 6.4 -6.67)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a490bf43-7bda-45b0-af5f-68422460239e")
+	)
+	(fp_line
+		(start 7.25 5.93)
+		(end 6.4 5.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "035d9691-2154-47ce-bef7-0aba28d9db58")
+	)
+	(fp_line
+		(start -3.5 -6.23)
+		(end -3.25 -6.73)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ecf9fe76-5c1c-4bb9-886e-fe2268861b9f")
+	)
+	(fp_line
+		(start -6.4 -6.67)
+		(end -6.4 5.93)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "4b517164-f67c-4d44-b3b6-cd6eb8508a73")
+	)
+	(fp_line
+		(start 6.4 -6.67)
+		(end -6.4 -6.67)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "0d85cff6-ecba-411b-8a7b-8ff53864eaf1")
+	)
+	(fp_line
+		(start -3.75 -6.73)
+		(end -3.5 -6.23)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "cf2bb9f9-e962-453d-bf95-26019168c54a")
+	)
+	(fp_text user "PCB Edge"
+		(at 0 4.97 90)
+		(layer "Dwgs.User")
+		(uuid "95be34db-d2f0-48ca-893b-9c78af94e69d")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 270)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "9a0db485-83df-483e-887e-7be1b20f8128")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -3.5 -7.25 0)
+		(size 1.3 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(pinfunction "VBUS_1")
+		(pintype "power_in")
+		(uuid "4e25f9e3-8896-4e4e-8c02-d643a91c22a8")
+	)
+	(pad "2" smd roundrect
+		(at -1 -7.25 0)
+		(size 1.3 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(pinfunction "D-_2")
+		(pintype "bidirectional")
+		(uuid "cab01413-1e9d-4b8e-9337-e8d1cd2f8b8c")
+	)
+	(pad "3" smd roundrect
+		(at 1 -7.25 0)
+		(size 1.3 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(pinfunction "D+_3")
+		(pintype "bidirectional")
+		(uuid "cc9c6274-463d-42b7-8374-62b6f1125567")
+	)
+	(pad "4" smd roundrect
+		(at 3.5 -7.25 0)
+		(size 1.3 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(pinfunction "GND_4")
+		(pintype "power_in")
+		(uuid "9d3d293b-50f0-4afa-8265-c694dbebdec7")
+	)
+	(pad "SH" thru_hole oval
+		(at -6.4 -3.55 0)
+		(size 1.2 2.9)
+		(drill oval 0.6 2.3)
+		(property pad_prop_mechanical)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(pinfunction "Shield_SH")
+		(pintype "passive")
+		(thermal_bridge_angle 45)
+		(uuid "2cad7fb6-1851-43db-a3c4-18750fef41d1")
+	)
+	(pad "SH" thru_hole oval
+		(at 6.4 -3.55 0)
+		(size 1.2 2.9)
+		(drill oval 0.6 2.3)
+		(property pad_prop_mechanical)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(pinfunction "Shield_SH")
+		(pintype "passive")
+		(thermal_bridge_angle 45)
+		(uuid "9342f022-34f5-4499-ac46-6f5af55568d9")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_A_TE_292303-7_Horizontal.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
