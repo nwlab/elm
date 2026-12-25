@@ -1,0 +1,41 @@
+{
+ "name": "Charge input via J5/J6 pads: USB 5 V through VBUS copper to BQ25606 buck (CV worst power)",
+ "note": "Input power 4.208 V x 1.44 A / 0.90 = 6.73 W; steady input current ~1.4 A (below IINDPM 1.92 A). J1 USB-C path is vbus_j1_charge 27.3 mOhm, lower than J5 43.6 mOhm. Source R 0.05/0.15 Ohm is adapter + cable assumption.",
+ "source": {
+  "name": "USB 5 V adapter + cable (assumed)",
+  "V": {
+   "min": 4.75,
+   "nom": 5.0,
+   "max": 5.25
+  },
+  "R": {
+   "cable_low": 0.05,
+   "cable_high": 0.15
+  }
+ },
+ "path": [
+  {
+   "name": "VBUS J5 copper to U3 (and U1)",
+   "from_power_run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+   "limits": [
+    {
+     "what": "U3 input current limit IINDPM 1.92 A (path current)",
+     "I_max": 1.92
+    }
+   ]
+  }
+ ],
+ "loads": [
+  {
+   "name": "charger input at 4.208 V / 1.44 A / 0.90",
+   "P_out": 6.05952,
+   "eff": 0.9
+  }
+ ],
+ "node_limits": [
+  {
+   "what": "BQ25606 VINDPM minimum 4.3 V (fold-back above slows charge)",
+   "V_min": 4.3
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "name": "Charge input via J5/J6 pads: USB-C PD 9 V through VBUS copper to BQ25606 buck (CV worst power)",
+ "spec": "/home/ayakoven/Documents/elm/hardware/elm/docs/pb_charge_input_j5_9v.json",
+ "corners": [
+  {
+   "source": "min",
+   "V": 8.55,
+   "R_corner": "cable_high",
+   "R_total_mohm": 193.594,
+   "I": 0.8020267535624034,
+   "V_node": 8.39473243267084,
+   "rows": [
+    {
+     "name": "source USB-C 9 V PD source + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 150.0,
+     "I": 0.8020267535624034,
+     "P_W": 0.09648703701447721
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 0.8020267535624034,
+     "P_W": 0.0280417059440608
+    }
+   ],
+   "path_loss_W": 0.0280417059440608,
+   "path_loss_board_W": 0.0280417059440608,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 14.132101570559984,
+   "V_src_min": 4.6031231821395675,
+   "fails": []
+  },
+  {
+   "source": "min",
+   "V": 8.55,
+   "R_corner": "cable_low",
+   "R_total_mohm": 93.59400000000001,
+   "I": 0.7943695871935411,
+   "V_node": 8.475651772856208,
+   "rows": [
+    {
+     "name": "source USB-C 9 V PD source + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 50.0,
+     "I": 0.7943695871935411,
+     "P_W": 0.03155115205290185
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 0.7943695871935411,
+     "P_W": 0.027508818451884066
+    }
+   ],
+   "path_loss_W": 0.027508818451884066,
+   "path_loss_board_W": 0.027508818451884066,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 14.463877570559935,
+   "V_src_min": 4.446546437953495,
+   "fails": []
+  },
+  {
+   "source": "nom",
+   "V": 9.0,
+   "R_corner": "cable_high",
+   "R_total_mohm": 193.594,
+   "I": 0.760530678661236,
+   "V_node": 8.852765823795256,
+   "rows": [
+    {
+     "name": "source USB-C 9 V PD source + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 150.0,
+     "I": 0.760530678661236,
+     "P_W": 0.08676103697773803
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 0.760530678661236,
+     "P_W": 0.02521507097338341
+    }
+   ],
+   "path_loss_W": 0.02521507097338341,
+   "path_loss_board_W": 0.02521507097338341,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 14.909701570559978,
+   "V_src_min": 4.6031231821395675,
+   "fails": []
+  },
+  {
+   "source": "nom",
+   "V": 9.0,
+   "R_corner": "cable_low",
+   "R_total_mohm": 93.59400000000001,
+   "I": 0.7540010934255494,
+   "V_node": 8.92943002166193,
+   "rows": [
+    {
+     "name": "source USB-C 9 V PD source + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 50.0,
+     "I": 0.7540010934255494,
+     "P_W": 0.02842588244434621
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 0.7540010934255494,
+     "P_W": 0.024783958385576572
+    }
+   ],
+   "path_loss_W": 0.024783958385576572,
+   "path_loss_board_W": 0.024783958385576572,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 15.241477570559972,
+   "V_src_min": 4.446546437953495,
+   "fails": []
+  },
+  {
+   "source": "max",
+   "V": 9.45,
+   "R_corner": "cable_high",
+   "R_total_mohm": 193.594,
+   "I": 0.7231796284560885,
+   "V_node": 9.309996763008671,
+   "rows": [
+    {
+     "name": "source USB-C 9 V PD source + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 150.0,
+     "I": 0.7231796284560885,
+     "P_W": 0.07844831625208293
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 0.7231796284560885,
+     "P_W": 0.022799172657955356
+    }
+   ],
+   "path_loss_W": 0.022799172657955356,
+   "path_loss_board_W": 0.022799172657955356,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 15.68730157055997,
+   "V_src_min": 4.6031231821395675,
+   "fails": []
+  },
+  {
+   "source": "max",
+   "V": 9.45,
+   "R_corner": "cable_low",
+   "R_total_mohm": 93.59400000000001,
+   "I": 0.7175652422301115,
+   "V_node": 9.382840198718714,
+   "rows": [
+    {
+     "name": "source USB-C 9 V PD source + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 50.0,
+     "I": 0.7175652422301115,
+     "P_W": 0.025744993842837932
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 0.7175652422301115,
+     "P_W": 0.022446545231693538
+    }
+   ],
+   "path_loss_W": 0.022446545231693538,
+   "path_loss_board_W": 0.022446545231693538,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 16.019077570559922,
+   "V_src_min": 4.446546437953495,
+   "fails": []
+  }
+ ]
+}

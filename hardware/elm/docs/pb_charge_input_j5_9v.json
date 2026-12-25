@@ -1,0 +1,41 @@
+{
+ "name": "Charge input via J5/J6 pads: USB-C PD 9 V through VBUS copper to BQ25606 buck (CV worst power)",
+ "note": "Input power 4.208 V x 1.44 A / 0.90 = 6.73 W; at 9 V input current ~0.8 A. CH224Q requests 9 V when the adapter offers it; 5 V fallback is pb_charge_input_j5_5v.json.",
+ "source": {
+  "name": "USB-C 9 V PD source + cable (assumed)",
+  "V": {
+   "min": 8.55,
+   "nom": 9.0,
+   "max": 9.45
+  },
+  "R": {
+   "cable_low": 0.05,
+   "cable_high": 0.15
+  }
+ },
+ "path": [
+  {
+   "name": "VBUS J5 copper to U3 (and U1)",
+   "from_power_run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+   "limits": [
+    {
+     "what": "U3 input current limit IINDPM 1.92 A (path current)",
+     "I_max": 1.92
+    }
+   ]
+  }
+ ],
+ "loads": [
+  {
+   "name": "charger input at 4.208 V / 1.44 A / 0.90",
+   "P_out": 6.05952,
+   "eff": 0.9
+  }
+ ],
+ "node_limits": [
+  {
+   "what": "BQ25606 VBUS abs max 22 V (no upper issue); VINDPM >=4.3 V",
+   "V_min": 4.3
+  }
+ ]
+}

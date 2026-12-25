@@ -1,0 +1,1077 @@
+{
+ "ground_nets": [
+  "GND"
+ ],
+ "net_classes": [
+  {
+   "match": "^(Net-\\(C11-Pad2\\)|Net-\\(C19-Pad2\\))$",
+   "class": "switch"
+  },
+  {
+   "match": "^(Net-\\(J1-CC1\\)|Net-\\(J1-CC2\\)|Net-\\(J4-D\\+\\))$",
+   "class": "slow_ext"
+  },
+  {
+   "match": "^(/BOOST_VIN|Net-\\(U2-VCC\\)|Net-\\(U3-REGN\\)|Net-\\(U3-PMID\\)|Net-\\(U3-ILIM\\)|Net-\\(U3-ICHG\\)|Net-\\(U3-TS\\)|VBUS|VOUT|VSYS|BAT|/BAT\\+|/BAT-|Net-\\(U4-VSS\\)|Net-\\(U4-VDD\\)|Net-\\(Q4-D\\)|Net-\\(Q2-G\\)|Net-\\(Q1-D\\))$",
+   "class": "power"
+  },
+  {
+   "match": "^(/FB|/FB_SEL|/FB_12|Net-\\(U2-COMP\\))$",
+   "class": "analog"
+  }
+ ],
+ "fast_classes": [
+  "usb",
+  "qspi",
+  "spi",
+  "clock",
+  "switch",
+  "swd",
+  "analog"
+ ],
+ "diff_pairs": [],
+ "rail_voltages": {},
+ "hot_loops": [
+  {
+   "ic": "U2",
+   "in_net": "Net-(U2-VCC)",
+   "gnd_net": "GND",
+   "label": "U2 VCC decoupling loop"
+  },
+  {
+   "ic": "U2",
+   "in_net": "/BOOST_VIN",
+   "gnd_net": "GND",
+   "label": "U2 VIN input-capacitor loop"
+  },
+  {
+   "ic": "U2",
+   "in_net": "VOUT",
+   "gnd_net": "GND",
+   "label": "U2 VOUT output-capacitor loop"
+  },
+  {
+   "ic": "U3",
+   "in_net": "VBUS",
+   "gnd_net": "GND",
+   "label": "U3 VAC/VBUS input-capacitor loop"
+  },
+  {
+   "ic": "U3",
+   "in_net": "BAT",
+   "gnd_net": "GND",
+   "label": "U3 BAT output-capacitor loop"
+  },
+  {
+   "ic": "U3",
+   "in_net": "Net-(U3-REGN)",
+   "gnd_net": "GND",
+   "label": "U3 REGN bypass loop"
+  },
+  {
+   "ic": "U3",
+   "in_net": "Net-(U3-PMID)",
+   "gnd_net": "GND",
+   "label": "U3 PMID buck hot loop"
+  }
+ ],
+ "power_runs": [
+  {
+   "name": "bat_plus_discharge",
+   "net": "/BAT+",
+   "title": "Discharge: cell positive through holder pad to fuse F1, 4.6 A",
+   "source": [
+    "BT1:P"
+   ],
+   "sinks": [
+    [
+     "F1:1",
+     4.6
+    ]
+   ]
+  },
+  {
+   "name": "bat_fuse_charger_discharge",
+   "net": "BAT",
+   "title": "Discharge: fuse F1 to charger BAT pins U3.13/14, 4.6 A",
+   "source": [
+    "F1:2"
+   ],
+   "sinks": [
+    [
+     "U3:13",
+     2.3
+    ],
+    [
+     "U3:14",
+     2.3
+    ]
+   ]
+  },
+  {
+   "name": "vsys_discharge",
+   "net": "VSYS",
+   "title": "Discharge: charger SYS pins U3.15/16 to Q2 source, 4.6 A",
+   "source": [
+    "U3:15",
+    "U3:16"
+   ],
+   "sinks": [
+    [
+     "Q2:3",
+     4.6
+    ]
+   ]
+  },
+  {
+   "name": "boost_vin",
+   "net": "/BOOST_VIN",
+   "title": "Discharge: after Q2 to boost inductor L1 and U2 VIN, 4.6 A",
+   "source": [
+    "Q2:2"
+   ],
+   "sinks": [
+    [
+     "L1:1",
+     4.58
+    ],
+    [
+     "U2:9",
+     0.02
+    ]
+   ]
+  },
+  {
+   "name": "sw_boost",
+   "net": "Net-(C11-Pad2)",
+   "title": "Discharge: boost switch node L1.2 to U2 SW pins 4-7, 4.6 A",
+   "source": [
+    "L1:2"
+   ],
+   "sinks": [
+    [
+     "U2:4",
+     1.15
+    ],
+    [
+     "U2:5",
+     1.15
+    ],
+    [
+     "U2:6",
+     1.15
+    ],
+    [
+     "U2:7",
+     1.15
+    ]
+   ]
+  },
+  {
+   "name": "vout_split",
+   "net": "VOUT",
+   "title": "Discharge: boost VOUT to J2 and J4, 2.5 A split equally",
+   "source": [
+    "U2:14",
+    "U2:15",
+    "U2:16"
+   ],
+   "sinks": [
+    [
+     "J2:1",
+     1.25
+    ],
+    [
+     "J4:1",
+     1.25
+    ]
+   ]
+  },
+  {
+   "name": "vout_j4_only",
+   "net": "VOUT",
+   "title": "Discharge: boost VOUT to J4 USB-A only, 2.5 A",
+   "source": [
+    "U2:14",
+    "U2:15",
+    "U2:16"
+   ],
+   "sinks": [
+    [
+     "J4:1",
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "vout_j2_only",
+   "net": "VOUT",
+   "title": "Discharge: boost VOUT to J2 wire pad only, 2.5 A",
+   "source": [
+    "U2:14",
+    "U2:15",
+    "U2:16"
+   ],
+   "sinks": [
+    [
+     "J2:1",
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "gnd_discharge_split",
+   "net": "GND",
+   "title": "Discharge ground return: Q5 source to J2/J4 returns and U2 ground, 1.25+1.25+2.1 A",
+   "source": [
+    "Q5:1",
+    "Q5:2",
+    "Q5:3"
+   ],
+   "sinks": [
+    [
+     "J3:1",
+     1.25
+    ],
+    [
+     "J4:4",
+     1.25
+    ],
+    [
+     "U2:11",
+     0.25
+    ],
+    [
+     "U2:12",
+     0.25
+    ],
+    [
+     "U2:20",
+     0.25
+    ],
+    [
+     "U2:21",
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "gnd_discharge_j4",
+   "net": "GND",
+   "title": "Discharge ground return: Q5 source to J4 return (2.5 A) plus U2 ground (2.1 A)",
+   "source": [
+    "Q5:1",
+    "Q5:2",
+    "Q5:3"
+   ],
+   "sinks": [
+    [
+     "J4:4",
+     2.5
+    ],
+    [
+     "U2:11",
+     0.25
+    ],
+    [
+     "U2:12",
+     0.25
+    ],
+    [
+     "U2:20",
+     0.25
+    ],
+    [
+     "U2:21",
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "gnd_discharge_j2",
+   "net": "GND",
+   "title": "Discharge ground return: Q5 source to J3 return (2.5 A) plus U2 ground (2.1 A)",
+   "source": [
+    "Q5:1",
+    "Q5:2",
+    "Q5:3"
+   ],
+   "sinks": [
+    [
+     "J3:1",
+     2.5
+    ],
+    [
+     "U2:11",
+     0.25
+    ],
+    [
+     "U2:12",
+     0.25
+    ],
+    [
+     "U2:20",
+     0.25
+    ],
+    [
+     "U2:21",
+     1.35
+    ]
+   ]
+  },
+  {
+   "name": "bat_minus_discharge",
+   "net": "/BAT-",
+   "title": "Discharge return: Q3 drain to cell negative holder pad, 4.6 A",
+   "source": [
+    "Q3:5"
+   ],
+   "sinks": [
+    [
+     "BT1:N",
+     4.6
+    ]
+   ]
+  },
+  {
+   "name": "u4vss_discharge",
+   "net": "Net-(U4-VSS)",
+   "title": "Discharge return: Q3 sources to Q4 sources, 4.6 A",
+   "source": [
+    "Q3:1",
+    "Q3:2",
+    "Q3:3"
+   ],
+   "sinks": [
+    [
+     "Q4:1",
+     1.5333333333333332
+    ],
+    [
+     "Q4:2",
+     1.5333333333333332
+    ],
+    [
+     "Q4:3",
+     1.5333333333333332
+    ]
+   ]
+  },
+  {
+   "name": "q4d_discharge",
+   "net": "Net-(Q4-D)",
+   "title": "Discharge return: Q5 drain to Q4 drain, 4.6 A",
+   "source": [
+    "Q5:5"
+   ],
+   "sinks": [
+    [
+     "Q4:5",
+     4.6
+    ]
+   ]
+  },
+  {
+   "name": "vbus_j1_charge",
+   "net": "VBUS",
+   "title": "Charge: J1 USB-C VBUS to charger U3 and CH224Q, 1.92 A",
+   "source": [
+    "J1:A4",
+    "J1:A9",
+    "J1:B4",
+    "J1:B9"
+   ],
+   "sinks": [
+    [
+     "U3:1",
+     0.95
+    ],
+    [
+     "U3:24",
+     0.95
+    ],
+    [
+     "U1:1",
+     0.01
+    ],
+    [
+     "U1:8",
+     0.01
+    ]
+   ]
+  },
+  {
+   "name": "vbus_j5_charge",
+   "net": "VBUS",
+   "title": "Charge: J5 solder-wire VBUS input to charger U3 and CH224Q, 1.92 A",
+   "source": [
+    "J5:1"
+   ],
+   "sinks": [
+    [
+     "U3:1",
+     0.95
+    ],
+    [
+     "U3:24",
+     0.95
+    ],
+    [
+     "U1:1",
+     0.01
+    ],
+    [
+     "U1:8",
+     0.01
+    ]
+   ]
+  },
+  {
+   "name": "sw_charge",
+   "net": "Net-(C19-Pad2)",
+   "title": "Charge: charger buck switch node U3.19/20 to L2, 1.44 A",
+   "source": [
+    "L2:1"
+   ],
+   "sinks": [
+    [
+     "U3:19",
+     0.72
+    ],
+    [
+     "U3:20",
+     0.72
+    ]
+   ]
+  },
+  {
+   "name": "vsys_charge_only",
+   "net": "VSYS",
+   "title": "Charge: L2.2 to charger SYS pins U3.15/16, 1.44 A",
+   "source": [
+    "L2:2"
+   ],
+   "sinks": [
+    [
+     "U3:15",
+     0.72
+    ],
+    [
+     "U3:16",
+     0.72
+    ]
+   ]
+  },
+  {
+   "name": "bat_charge_only",
+   "net": "BAT",
+   "title": "Charge: charger BAT pins U3.13/14 to fuse F1, 1.44 A",
+   "source": [
+    "U3:13",
+    "U3:14"
+   ],
+   "sinks": [
+    [
+     "F1:2",
+     1.44
+    ]
+   ]
+  },
+  {
+   "name": "bat_plus_charge",
+   "net": "/BAT+",
+   "title": "Charge: fuse F1 to cell positive holder pad, 1.44 A",
+   "source": [
+    "F1:1"
+   ],
+   "sinks": [
+    [
+     "BT1:P",
+     1.44
+    ]
+   ]
+  },
+  {
+   "name": "bat_minus_charge",
+   "net": "/BAT-",
+   "title": "Charge return: cell negative holder pad to Q3 drain, 1.44 A",
+   "source": [
+    "BT1:N"
+   ],
+   "sinks": [
+    [
+     "Q3:5",
+     1.44
+    ]
+   ]
+  },
+  {
+   "name": "u4vss_charge",
+   "net": "Net-(U4-VSS)",
+   "title": "Charge return: Q4 sources to Q3 sources, 1.44 A",
+   "source": [
+    "Q4:1",
+    "Q4:2",
+    "Q4:3"
+   ],
+   "sinks": [
+    [
+     "Q3:1",
+     0.48
+    ],
+    [
+     "Q3:2",
+     0.48
+    ],
+    [
+     "Q3:3",
+     0.48
+    ]
+   ]
+  },
+  {
+   "name": "q4d_charge",
+   "net": "Net-(Q4-D)",
+   "title": "Charge return: Q4 drain to Q5 drain, 1.44 A",
+   "source": [
+    "Q4:5"
+   ],
+   "sinks": [
+    [
+     "Q5:5",
+     1.44
+    ]
+   ]
+  },
+  {
+   "name": "gnd_charge",
+   "net": "GND",
+   "title": "Charge: J1 ground return to U3 PGND, 1.92 A",
+   "source": [
+    "J1:A1",
+    "J1:A12",
+    "J1:B1",
+    "J1:B12",
+    "J1:SH"
+   ],
+   "sinks": [
+    [
+     "U3:25",
+     1.2
+    ],
+    [
+     "U3:17",
+     0.18
+    ],
+    [
+     "U3:18",
+     0.18
+    ],
+    [
+     "U3:6",
+     0.18
+    ],
+    [
+     "U3:9",
+     0.18
+    ]
+   ]
+  },
+  {
+   "name": "gnd_charge_return",
+   "net": "GND",
+   "title": "Charge return: Q5 source to charger PGND pins, 1.44 A",
+   "source": [
+    "Q5:1",
+    "Q5:2",
+    "Q5:3"
+   ],
+   "sinks": [
+    [
+     "U3:25",
+     0.9
+    ],
+    [
+     "U3:17",
+     0.135
+    ],
+    [
+     "U3:18",
+     0.135
+    ],
+    [
+     "U3:6",
+     0.135
+    ],
+    [
+     "U3:9",
+     0.135
+    ]
+   ]
+  },
+  {
+   "name": "gnd_charge_j6",
+   "net": "GND",
+   "title": "Charge return: J6 GND input pad to charger PGND pins, 1.44 A",
+   "source": [
+    "J6:1"
+   ],
+   "sinks": [
+    [
+     "U3:25",
+     0.9
+    ],
+    [
+     "U3:17",
+     0.135
+    ],
+    [
+     "U3:18",
+     0.135
+    ],
+    [
+     "U3:6",
+     0.135
+    ],
+    [
+     "U3:9",
+     0.135
+    ]
+   ]
+  }
+ ],
+ "thermal": {
+  "ambient_C": 50,
+  "h_W_m2K": "enclosed",
+  "board_T_max_C": 105,
+  "copper_temp_C": 100,
+  "list_threshold_W": 0.05,
+  "hot_part_W": 0.25,
+  "_comment": "Ambient 50 C and enclosed h (5/7/10 W/m^2K) are ASSUMPTIONS until the enclosure is specified; the bare-board sensitivity (h 9/12/16) is run separately and archived. copper_temp_C=100 C scales copper-run losses with temperature (power.py maps are at 20 C); path budget copper rows are at 20 C. 3.0 V empty-cell full load has no valid operating point (BATFET OCP / boost UVLO), so a 4.5 W derated corner is shown.",
+  "corners": {
+   "5v_full_hot": {
+    "title": "5 V / 2.5 A at J4, 3.7 V nominal cell, hot R (worst valid full-load corner)"
+   },
+   "5v_full_cold": {
+    "title": "5 V / 2.5 A at J4, 4.2 V full cell, cold R"
+   },
+   "5v_nominal_typ": {
+    "title": "5 V / 2.5 A at J4, 3.7 V nominal cell, typ R"
+   },
+   "5v_empty_derated": {
+    "title": "5 V / 0.9 A (4.5 W) at J4, 3.0 V empty cell, hot R (UVLO derated)"
+   },
+   "9v_full_hot": {
+    "title": "9 V / 1.3 A at J2/J3, 3.7 V nominal cell, hot R"
+   },
+   "12v_full_hot": {
+    "title": "12 V / 1.0 A at J2/J3, 3.7 V nominal cell, hot R"
+   },
+   "charge_cv_5v_hot": {
+    "title": "Charge CV 4.208 V / 1.44 A, 5 V USB input via J5/J6, hot R"
+   },
+   "charge_cv_9v_hot": {
+    "title": "Charge CV 4.208 V / 1.44 A, 9 V USB-PD input via J5/J6, hot R"
+   }
+  },
+  "sources": [
+   {
+    "kind": "path",
+    "what": "battery discharge / charge path (solved with 15.2 um inner copper, 25-40 mOhm cell+holder)",
+    "group": "battery path",
+    "from": {
+     "5v_full_hot": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "5v_full_cold": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "full",
+      "R_corner": "typ"
+     },
+     "5v_nominal_typ": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "nominal",
+      "R_corner": "typ"
+     },
+     "5v_empty_derated": {
+      "path_budget": "pb_discharge_5v_empty_derated_solved.json",
+      "source": "empty",
+      "R_corner": "hot"
+     },
+     "9v_full_hot": {
+      "path_budget": "pb_discharge_9v13_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "12v_full_hot": {
+      "path_budget": "pb_discharge_12v10_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "charge_cv_5v_hot": {
+      "path_budget": "pb_charge_bat_solved.json",
+      "source": "cv",
+      "R_corner": "hot"
+     },
+     "charge_cv_9v_hot": {
+      "path_budget": "pb_charge_bat_solved.json",
+      "source": "cv",
+      "R_corner": "hot"
+     }
+    },
+    "basis": "pcb-power-supply path_budget.py solved corners; element resistances from datasheets and measured copper R_eff (power.py 15.2 um inner)"
+   },
+   {
+    "ref": "U2",
+    "what": "TPS61088 5/9/12 V boost converter",
+    "kind": "converter",
+    "group": "converters",
+    "P_out": {
+     "5v_full_hot": 12.5,
+     "5v_full_cold": 12.5,
+     "5v_nominal_typ": 12.5,
+     "5v_empty_derated": 4.5,
+     "9v_full_hot": 11.7,
+     "12v_full_hot": 12.0,
+     "charge_cv_5v_hot": 0,
+     "charge_cv_9v_hot": 0
+    },
+    "eff": 0.9,
+    "eff_includes": [
+     "L1"
+    ],
+    "basis": "efficiency ASSUMED 90 % conservative (WEBENCH 93.4-93.5 % at 3.0 V/5 V/2.5 A, 0.88 W total); bench-measure efficiency"
+   },
+   {
+    "ref": "L1",
+    "what": "FXL0630-1R0-M boost inductor",
+    "kind": "i2r",
+    "group": "converters",
+    "R_ohm": 0.0074,
+    "R_hot_factor": 1.25,
+    "I": {
+     "5v_full_hot": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "5v_full_cold": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "full",
+      "R_corner": "typ"
+     },
+     "5v_nominal_typ": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "nominal",
+      "R_corner": "typ"
+     },
+     "5v_empty_derated": {
+      "path_budget": "pb_discharge_5v_empty_derated_solved.json",
+      "source": "empty",
+      "R_corner": "hot"
+     },
+     "9v_full_hot": {
+      "path_budget": "pb_discharge_9v13_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "12v_full_hot": {
+      "path_budget": "pb_discharge_12v10_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "charge_cv_5v_hot": 0,
+     "charge_cv_9v_hot": 0
+    },
+    "basis": "FXL0630-1R0-M DCR 7.4 mOhm max at 25 C, x1.25 hot (copper temp coefficient); I = boost input current from path budget (ripple ignored)"
+   },
+   {
+    "ref": "U3",
+    "what": "BQ25606 buck charger (charging only)",
+    "kind": "converter",
+    "group": "charger",
+    "P_out": {
+     "5v_full_hot": 0,
+     "5v_full_cold": 0,
+     "5v_nominal_typ": 0,
+     "5v_empty_derated": 0,
+     "9v_full_hot": 0,
+     "12v_full_hot": 0,
+     "charge_cv_5v_hot": 6.05952,
+     "charge_cv_9v_hot": 6.05952
+    },
+    "eff": 0.9,
+    "eff_includes": [
+     "L2"
+    ],
+    "basis": "4.208 V x 1.44 A = 6.06 W at 90 % ASSUMED (upstream ~1 W at 9 V with 1.5 A charge + 1.5 A system); bench-measure at 5 V and 9 V in"
+   },
+   {
+    "ref": "L2",
+    "what": "FXL0630-2R2-M charger inductor",
+    "kind": "i2r",
+    "group": "charger",
+    "R_ohm": 0.015,
+    "R_hot_factor": 1.3,
+    "I": {
+     "5v_full_hot": 0,
+     "5v_full_cold": 0,
+     "5v_nominal_typ": 0,
+     "5v_empty_derated": 0,
+     "9v_full_hot": 0,
+     "12v_full_hot": 0,
+     "charge_cv_5v_hot": 1.44,
+     "charge_cv_9v_hot": 1.44
+    },
+    "basis": "FXL0630-2R2-M DCR 15 mOhm max x1.3 hot; charge current 1.44 A"
+   },
+   {
+    "copper_run": "sw_boost",
+    "what": "boost switch-node copper (L1 to U2 SW)",
+    "group": "converters",
+    "I": {
+     "5v_full_hot": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "5v_full_cold": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "full",
+      "R_corner": "typ"
+     },
+     "5v_nominal_typ": {
+      "path_budget": "pb_discharge_5v25_solved.json",
+      "source": "nominal",
+      "R_corner": "typ"
+     },
+     "5v_empty_derated": {
+      "path_budget": "pb_discharge_5v_empty_derated_solved.json",
+      "source": "empty",
+      "R_corner": "hot"
+     },
+     "9v_full_hot": {
+      "path_budget": "pb_discharge_9v13_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "12v_full_hot": {
+      "path_budget": "pb_discharge_12v10_solved.json",
+      "source": "nominal",
+      "R_corner": "hot"
+     },
+     "charge_cv_5v_hot": 0,
+     "charge_cv_9v_hot": 0
+    }
+   },
+   {
+    "copper_run": "vout_j4_only",
+    "what": "VOUT copper to USB-A J4",
+    "group": "output",
+    "I": {
+     "5v_full_hot": 2.5,
+     "5v_full_cold": 2.5,
+     "5v_nominal_typ": 2.5,
+     "5v_empty_derated": 0.9,
+     "9v_full_hot": 0,
+     "12v_full_hot": 0,
+     "charge_cv_5v_hot": 0,
+     "charge_cv_9v_hot": 0
+    }
+   },
+   {
+    "copper_run": "vout_j2_only",
+    "what": "VOUT copper to solder pads J2",
+    "group": "output",
+    "I": {
+     "5v_full_hot": 0,
+     "5v_full_cold": 0,
+     "5v_nominal_typ": 0,
+     "5v_empty_derated": 0,
+     "9v_full_hot": 1.3,
+     "12v_full_hot": 1.0,
+     "charge_cv_5v_hot": 0,
+     "charge_cv_9v_hot": 0
+    }
+   },
+   {
+    "copper_run": "vbus_j5_charge",
+    "what": "VBUS copper from J5 input pad (worst input)",
+    "group": "charger input",
+    "I": {
+     "5v_full_hot": 0,
+     "5v_full_cold": 0,
+     "5v_nominal_typ": 0,
+     "5v_empty_derated": 0,
+     "9v_full_hot": 0,
+     "12v_full_hot": 0,
+     "charge_cv_5v_hot": {
+      "path_budget": "pb_charge_input_j5_5v_solved.json",
+      "source": "min",
+      "R_corner": "cable_high"
+     },
+     "charge_cv_9v_hot": {
+      "path_budget": "pb_charge_input_j5_9v_solved.json",
+      "source": "min",
+      "R_corner": "cable_high"
+     }
+    }
+   },
+   {
+    "copper_run": "gnd_charge_j6",
+    "what": "GND copper from J6 input pad",
+    "group": "charger input",
+    "I": {
+     "5v_full_hot": 0,
+     "5v_full_cold": 0,
+     "5v_nominal_typ": 0,
+     "5v_empty_derated": 0,
+     "9v_full_hot": 0,
+     "12v_full_hot": 0,
+     "charge_cv_5v_hot": {
+      "path_budget": "pb_charge_input_j5_5v_solved.json",
+      "source": "min",
+      "R_corner": "cable_high"
+     },
+     "charge_cv_9v_hot": {
+      "path_budget": "pb_charge_input_j5_9v_solved.json",
+      "source": "min",
+      "R_corner": "cable_high"
+     }
+    }
+   },
+   {
+    "copper_run": "sw_charge",
+    "what": "charger buck switch-node copper",
+    "group": "charger",
+    "I": {
+     "5v_full_hot": 0,
+     "5v_full_cold": 0,
+     "5v_nominal_typ": 0,
+     "5v_empty_derated": 0,
+     "9v_full_hot": 0,
+     "12v_full_hot": 0,
+     "charge_cv_5v_hot": 1.44,
+     "charge_cv_9v_hot": 1.44
+    }
+   },
+   {
+    "ref": "U1",
+    "what": "CH224Q USB PD sink",
+    "kind": "negligible",
+    "why": "PD controller quiescent a few mA (<0.05 W)"
+   },
+   {
+    "ref": "Q1",
+    "what": "2N7002 Q2 gate driver",
+    "kind": "negligible",
+    "why": "gate drive current through R2 100 k is <=42 uA; <1 mW"
+   },
+   {
+    "ref": "U4",
+    "what": "HY2113 cell protector",
+    "kind": "negligible",
+    "why": "protector IC quiescent microamps"
+   },
+   {
+    "ref": "D1",
+    "what": "SMF12A TVS",
+    "kind": "negligible",
+    "why": "TVS conducts only in a surge; leakage microamps"
+   },
+   {
+    "ref": "LED1",
+    "what": "charge status LED",
+    "kind": "negligible",
+    "why": "about 2.5 mA through 1 k when charging (~5 mW)"
+   },
+   {
+    "ref": "BT1",
+    "what": "18650 holder pads",
+    "kind": "negligible",
+    "why": "user-supplied holder/cell; contact loss is off board, board copper in the power runs"
+   },
+   {
+    "ref": "J1",
+    "what": "USB-C input receptacle",
+    "kind": "negligible",
+    "why": "contact loss off board; board copper in vbus_j1_charge (lower R than J5); connector temperature check on bench"
+   },
+   {
+    "ref": "J2",
+    "what": "VOUT solder pad",
+    "kind": "negligible",
+    "why": "off-board wire/contact loss; pad copper in vout_j2_only run; pad temperature check on bench"
+   },
+   {
+    "ref": "J3",
+    "what": "GND solder pad",
+    "kind": "negligible",
+    "why": "off-board wire/contact loss; board copper in gnd_discharge_j2 run"
+   },
+   {
+    "ref": "J4",
+    "what": "USB-A output socket",
+    "kind": "negligible",
+    "why": "contact loss off board; board copper in vout_j4_only / gnd_discharge_j4 runs; connector temperature check on bench"
+   },
+   {
+    "ref": "J5",
+    "what": "VIN solder pad",
+    "kind": "negligible",
+    "why": "off-board wire/contact loss; board copper in vbus_j5_charge run; pad temperature check on bench"
+   },
+   {
+    "ref": "J6",
+    "what": "GND input solder pad",
+    "kind": "negligible",
+    "why": "off-board wire/contact loss; board copper in gnd_charge_j6 run"
+   }
+  ],
+  "parts": {
+   "U2": {
+    "psi_jb": 15.5,
+    "Tj_max_C": 125,
+    "basis": "TPS61088 datasheet thermal table, psi_JB 15.5 C/W (RHL-20); Tj max 125 C recommended"
+   },
+   "U3": {
+    "psi_jb": 9.2,
+    "Tj_max_C": 125,
+    "limit_what": "BQ25606 Tj max (thermal regulation ~110 C folds back charge)",
+    "basis": "BQ25606 theta_JB 9.2 C/W; Tj abs max 150 C, recommended 125 C"
+   },
+   "Q2": {
+    "theta_jc": 3.0,
+    "Tj_max_C": 150,
+    "basis": "AP50P20K RthetaJC 3.0 C/W, Tj max 150 C"
+   },
+   "Q3": {
+    "theta_jc": 3.4,
+    "Tj_max_C": 150,
+    "basis": "DMN1004UFV RthetaJC 3.4 C/W, Tj max 150 C"
+   },
+   "Q4": {
+    "theta_jc": 3.4,
+    "Tj_max_C": 150,
+    "basis": "DMN1004UFV RthetaJC 3.4 C/W, Tj max 150 C"
+   },
+   "Q5": {
+    "theta_jc": 3.4,
+    "Tj_max_C": 150,
+    "basis": "DMN1004UFV RthetaJC 3.4 C/W, Tj max 150 C"
+   },
+   "L1": {
+    "T_max_C": 125,
+    "limit_what": "inductor max operating temperature (board pad proxy; winding hotter)",
+    "basis": "FXL0630-1R0-M -55..125 C"
+   },
+   "L2": {
+    "T_max_C": 125,
+    "limit_what": "inductor max operating temperature (board pad proxy; winding hotter)",
+    "basis": "FXL0630-2R2-M -55..125 C"
+   }
+  }
+ }
+}

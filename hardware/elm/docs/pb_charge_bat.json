@@ -1,0 +1,117 @@
+{
+ "name": "Charge battery loop: 1.44 A constant current through BATFET, F1, protector FETs and copper",
+ "note": "Current fixed at BQ25606 ICHG 1.44 A typ (R11 470 R). Source voltage nominal only; cell sits in the loop and is modeled as off-board 25/40 mOhm. Charge OCP is -100 mV over Q4+Q5 (~7.7 A hot).",
+ "source": {
+  "name": "L2 buck output (VSYS) at CV (cell 4.208 V + path drop)",
+  "V": {
+   "cv": 4.35
+  },
+  "R": 0.0
+ },
+ "path": [
+  {
+   "name": "copper vsys_charge_only",
+   "from_power_run": "power_runs_inner_15.2um.json:vsys_charge_only"
+  },
+  {
+   "name": "U3 BATFET (charge)",
+   "ref": "U3",
+   "R": {
+    "typ": 0.0195,
+    "hot": 0.03
+   },
+   "limits": [
+    {
+     "what": "BATFET_OCP 6.0 A typ, 100 us deglitch",
+     "I_max": 6.0,
+     "latches": "BATFET off until USB input returns"
+    }
+   ]
+  },
+  {
+   "name": "copper bat_charge_only",
+   "from_power_run": "power_runs_inner_15.2um.json:bat_charge_only"
+  },
+  {
+   "name": "F1 10 A fuse",
+   "ref": "F1",
+   "R": {
+    "typ": 0.0056,
+    "hot": 0.007
+   },
+   "limits": [
+    {
+     "what": "F1 10 A at 75 % continuous / 85 C derating (6.75 A)",
+     "I_max": 6.75,
+     "continuous": true
+    }
+   ]
+  },
+  {
+   "name": "copper bat_plus_charge",
+   "from_power_run": "power_runs_inner_15.2um.json:bat_plus_charge"
+  },
+  {
+   "name": "cell + holder contact (off board)",
+   "R": {
+    "typ": 0.025,
+    "hot": 0.04
+   },
+   "off_board": true
+  },
+  {
+   "name": "copper bat_minus_charge",
+   "from_power_run": "power_runs_inner_15.2um.json:bat_minus_charge"
+  },
+  {
+   "name": "Q3 reverse-polarity FET",
+   "ref": "Q3",
+   "R": {
+    "typ": 0.0035,
+    "hot": 0.0065
+   }
+  },
+  {
+   "name": "copper u4vss_charge",
+   "from_power_run": "power_runs_inner_15.2um.json:u4vss_charge"
+  },
+  {
+   "name": "Q4 pass FET + HY2113 charge OCD sense",
+   "ref": "Q4",
+   "R": {
+    "typ": 0.0035,
+    "hot": 0.0065
+   },
+   "limits": [
+    {
+     "what": "HY2113 charge OCD -100 mV +/-? over Q4+Q5 (~7.7 A hot est.)",
+     "I_max": 7.7,
+     "latches": "protector gates off after TCIP ~8 ms"
+    }
+   ]
+  },
+  {
+   "name": "copper q4d_charge",
+   "from_power_run": "power_runs_inner_15.2um.json:q4d_charge"
+  },
+  {
+   "name": "Q5 pass FET",
+   "ref": "Q5",
+   "R": {
+    "typ": 0.0035,
+    "hot": 0.0065
+   }
+  },
+  {
+   "name": "copper gnd_charge_return",
+   "from_power_run": "power_runs_inner_15.2um.json:gnd_charge_return"
+  }
+ ],
+ "loads": [
+  {
+   "name": "cell charge current ICHG 1.44 A",
+   "I": 1.44
+  }
+ ],
+ "node_limits": []
+}

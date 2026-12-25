@@ -1,0 +1,210 @@
+{
+ "name": "Charge input via J5/J6 pads: USB 5 V through VBUS copper to BQ25606 buck (CV worst power)",
+ "spec": "/home/ayakoven/Documents/elm/hardware/elm/docs/pb_charge_input_j5_5v.json",
+ "corners": [
+  {
+   "source": "min",
+   "V": 4.75,
+   "R_corner": "cable_high",
+   "R_total_mohm": 193.594,
+   "I": 1.5104114213128514,
+   "V_node": 4.45759341130236,
+   "rows": [
+    {
+     "name": "source USB 5 V adapter + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 150.0,
+     "I": 1.5104114213128514,
+     "P_W": 0.3422013992448462
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 1.5104114213128514,
+     "P_W": 0.09945285199119884
+    }
+   ],
+   "path_loss_W": 0.09945285199119884,
+   "path_loss_board_W": 0.09945285199119884,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 7.565701570559992,
+   "V_src_min": 4.6031231821395675,
+   "fails": []
+  },
+  {
+   "source": "min",
+   "V": 4.75,
+   "R_corner": "cable_low",
+   "R_total_mohm": 93.59400000000001,
+   "I": 1.4593979957652685,
+   "V_node": 4.6134091039843454,
+   "rows": [
+    {
+     "name": "source USB 5 V adapter + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 50.0,
+     "I": 1.4593979957652685,
+     "P_W": 0.10649212550218415
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 1.4593979957652685,
+     "P_W": 0.0928483543828443
+    }
+   ],
+   "path_loss_W": 0.0928483543828443,
+   "path_loss_board_W": 0.0928483543828443,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 7.897477570559987,
+   "V_src_min": 4.446546437953495,
+   "fails": []
+  },
+  {
+   "source": "nom",
+   "V": 5.0,
+   "R_corner": "cable_high",
+   "R_total_mohm": 193.594,
+   "I": 1.4252061086968268,
+   "V_node": 4.7240886485929465,
+   "rows": [
+    {
+     "name": "source USB 5 V adapter + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 150.0,
+     "I": 1.4252061086968268,
+     "P_W": 0.3046818678400127
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 1.4252061086968268,
+     "P_W": 0.08854867564411677
+    }
+   ],
+   "path_loss_W": 0.08854867564411677,
+   "path_loss_board_W": 0.08854867564411677,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 7.997701570559986,
+   "V_src_min": 4.6031231821395675,
+   "fails": []
+  },
+  {
+   "source": "nom",
+   "V": 5.0,
+   "R_corner": "cable_low",
+   "R_total_mohm": 93.59400000000001,
+   "I": 1.382328482678491,
+   "V_node": 4.870622347992189,
+   "rows": [
+    {
+     "name": "source USB 5 V adapter + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 50.0,
+     "I": 1.382328482678491,
+     "P_W": 0.09554160170121095
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 1.382328482678491,
+     "P_W": 0.08330081169125181
+    }
+   ],
+   "path_loss_W": 0.08330081169125181,
+   "path_loss_board_W": 0.08330081169125181,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 8.32947757055998,
+   "V_src_min": 4.446546437953495,
+   "fails": []
+  },
+  {
+   "source": "max",
+   "V": 5.25,
+   "R_corner": "cable_high",
+   "R_total_mohm": 193.594,
+   "I": 1.349603387545848,
+   "V_node": 4.988724881791449,
+   "rows": [
+    {
+     "name": "source USB 5 V adapter + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 150.0,
+     "I": 1.349603387545848,
+     "P_W": 0.27321439555128424
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 1.349603387545848,
+     "P_W": 0.0794033890644179
+    }
+   ],
+   "path_loss_W": 0.0794033890644179,
+   "path_loss_board_W": 0.0794033890644179,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 8.42970157056,
+   "V_src_min": 4.6031231821395675,
+   "fails": []
+  },
+  {
+   "source": "max",
+   "V": 5.25,
+   "R_corner": "cable_low",
+   "R_total_mohm": 93.59400000000001,
+   "I": 1.313180479124718,
+   "V_node": 5.127094186236802,
+   "rows": [
+    {
+     "name": "source USB 5 V adapter + cable (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 50.0,
+     "I": 1.313180479124718,
+     "P_W": 0.0862221485377112
+    },
+    {
+     "name": "VBUS J5 copper to U3 (and U1)",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vbus_j5_charge",
+     "off_board": false,
+     "R_mohm": 43.594,
+     "I": 1.313180479124718,
+     "P_W": 0.07517536686705963
+    }
+   ],
+   "path_loss_W": 0.07517536686705963,
+   "path_loss_board_W": 0.07517536686705963,
+   "converter_loss_W": 0.6732800000000003,
+   "P_out_max": 8.761477570559975,
+   "V_src_min": 4.446546437953495,
+   "fails": []
+  }
+ ]
+}

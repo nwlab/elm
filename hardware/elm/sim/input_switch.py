@@ -1,11 +1,11 @@
 """SPICE check of the Q2 input switch, Q1 driver and /EN interlock.
 
-Q2 (AOD4185 P-FET) disconnects the boost input (BOOST_VIN) from VSYS.
+Q2 (AP50P20K P-FET) disconnects the boost input (BOOST_VIN) from VSYS.
 Q1 (2N7002) drives the Q2 gate from /EN; R1/C2 filter /EN from the
 charger PG output, R3/R2/C1 set the gate slew.
 
 The FETs use generic level-1 models calibrated to the datasheets
-(AOD4185: Vth -1.8 V, about 20 mOhm at Vgs -4.5 V; 2N7002: Vth 2 V).
+(AP50P20K: Vth -0.65 V, ~6 mOhm at Vgs -4.5 V / 12 mOhm at -2.5 V; 2N7002: Vth 2 V).
 There are no vendor SPICE models for these parts, so absolute currents are
 indicative - this bench checks the on/off logic, the blocking direction of
 the body diode, the RC timing and the gate drive.
@@ -25,7 +25,7 @@ TMP = tempfile.gettempdir()
 
 def netlist(vbat, c1="10n"):
     return f"""
-* Elm input switch: Q2 AOD4185 + Q1 2N7002 + /EN interlock
+* Elm input switch: Q2 AP50P20K + Q1 2N7002 + /EN interlock
 Vbat src 0 {vbat}
 Rbat src vsys 0.06
 * PG open-drain: USB present (5 V) pulls /EN low; removed at 20 ms, back at 60 ms
@@ -49,7 +49,7 @@ Rleak vin 0 100k
 Rload vin 0 1.4
 .model NM NMOS(level=1 vto=2.0 kp=0.08)
 .model SW_N NMOS(level=1 vto=0.8 kp=1)
-.model PM PMOS(level=1 vto=-1.8 kp=20)
+.model PM PMOS(level=1 vto=-0.65 kp=45)
 .tran 2u 120m
 .end
 """

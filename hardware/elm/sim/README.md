@@ -20,13 +20,13 @@ python hardware/elm/sim/setpoints.py
 ## Scope and limits
 
 - The FET models are generic level-1 models calibrated to the datasheets
-  (AOD4185: Vth -1.8 V, ~20 mOhm at Vgs -4.5 V; 2N7002: Vth 2 V). There are
+  (AP50P20K: Vth -0.65 V, ~6 mOhm at Vgs -4.5 V / 12 mOhm at -2.5 V; 2N7002: Vth 2 V). There are
   no vendor SPICE models for these parts, so absolute currents are
   indicative. The benches validate on/off logic, blocking direction, gate
   drive, RC timing and relative effects.
 - `TPS61088`, `BQ25606`, `HY2113` and `CH224Q` have no SPICE models, so the
   full board cannot be simulated. `setpoints.py` only checks the DC feedback
-  divider with ideal jumpers; it does not model the TPS61088-Q1 loop
+  divider with ideal jumpers; it does not model the TPS61088 loop
   stability, over-voltage protection, switching ripple, output-capacitor DC
   bias or thermal limits. The boost, charger and protection behaviour, and
   the 9 V / 12 V regulation and loop stability in particular, must be

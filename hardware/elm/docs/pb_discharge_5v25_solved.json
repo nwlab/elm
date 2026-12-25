@@ -1,0 +1,918 @@
+{
+ "name": "5 V 2.5 A at J4 (12.5 W) discharge: path budget (AP50P20K Q2)",
+ "spec": "/home/ayakoven/Documents/elm/hardware/elm/docs/pb_discharge_5v25.json",
+ "corners": [
+  {
+   "source": "empty",
+   "V": 3.0,
+   "R_corner": "hot",
+   "R_total_mohm": 147.13000000000002,
+   "I": 7.106278301629856,
+   "V_node": 1.9544532734811992,
+   "rows": [
+    {
+     "name": "source 1S cell + holder (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 40.0,
+     "I": 7.106278301629856,
+     "P_W": 2.0199676520086123
+    },
+    {
+     "name": "copper bat_plus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_discharge",
+     "off_board": false,
+     "R_mohm": 3.772,
+     "I": 7.106278301629856,
+     "P_W": 0.19048294958441214
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 7.0,
+     "I": 7.106278301629856,
+     "P_W": 0.3534943391015072
+    },
+    {
+     "name": "copper bat_fuse_charger_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge",
+     "off_board": false,
+     "R_mohm": 9.838,
+     "I": 7.106278301629856,
+     "P_W": 0.49681104401151815
+    },
+    {
+     "name": "U3 BATFET (discharge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 30.0,
+     "I": 7.106278301629856,
+     "P_W": 1.514975739006459
+    },
+    {
+     "name": "copper vsys_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_discharge",
+     "off_board": false,
+     "R_mohm": 2.646,
+     "I": 7.106278301629856,
+     "P_W": 0.1336208601803697
+    },
+    {
+     "name": "Q2 (AP50P20K candidate)",
+     "ref": "Q2",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 18.599999999999998,
+     "I": 7.106278301629856,
+     "P_W": 0.9392849581840047
+    },
+    {
+     "name": "copper boost_vin",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:boost_vin",
+     "off_board": false,
+     "R_mohm": 4.839,
+     "I": 7.106278301629856,
+     "P_W": 0.2443655867017419
+    },
+    {
+     "name": "copper gnd_discharge_j4",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_discharge_j4",
+     "off_board": false,
+     "R_mohm": 1.085,
+     "I": 7.106278301629856,
+     "P_W": 0.05479162256073361
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 7.106278301629856,
+     "P_W": 0.3282447434513995
+    },
+    {
+     "name": "copper q4d_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_discharge",
+     "off_board": false,
+     "R_mohm": 0.734,
+     "I": 7.106278301629856,
+     "P_W": 0.03706640641435804
+    },
+    {
+     "name": "Q4 pass FET + HY2113 OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 7.106278301629856,
+     "P_W": 0.3282447434513995
+    },
+    {
+     "name": "copper u4vss_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_discharge",
+     "off_board": false,
+     "R_mohm": 5.44,
+     "I": 7.106278301629856,
+     "P_W": 0.2747156006731713
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 7.106278301629856,
+     "P_W": 0.3282447434513995
+    },
+    {
+     "name": "copper bat_minus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_discharge",
+     "off_board": false,
+     "R_mohm": 3.676,
+     "I": 7.106278301629856,
+     "P_W": 0.18563502721959146
+    }
+   ],
+   "path_loss_W": 5.4099783639920656,
+   "path_loss_board_W": 5.4099783639920656,
+   "converter_loss_W": 1.3888888888888895,
+   "P_out_max": 4.954801875892034,
+   "V_src_min": 3.4568415637860457,
+   "fails": [
+    "F1 10 A fuse: F1 10 A at 75 % continuous / 85 C derating (6.75 A) 7.11 A > 6.75 A",
+    "U3 BATFET (discharge): BATFET_OCP 6.0 A typ, 100 us deglitch 7.11 A > 6.00 A -> LATCHES: BATFET off until USB input returns",
+    "node 1.95 V < TPS61088 VIN UVLO rising (2.7 V max) 2.70 V -> LATCHES: boost off until VIN recovers"
+   ]
+  },
+  {
+   "source": "empty",
+   "V": 3.0,
+   "R_corner": "typ",
+   "R_total_mohm": 100.63,
+   "I": 5.731550730227839,
+   "V_node": 2.4232340500171725,
+   "rows": [
+    {
+     "name": "source 1S cell + holder (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 25.0,
+     "I": 5.731550730227839,
+     "P_W": 0.8212668443293817
+    },
+    {
+     "name": "copper bat_plus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_discharge",
+     "off_board": false,
+     "R_mohm": 3.772,
+     "I": 5.731550730227839,
+     "P_W": 0.1239127414724171
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 5.6,
+     "I": 5.731550730227839,
+     "P_W": 0.1839637731297815
+    },
+    {
+     "name": "copper bat_fuse_charger_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge",
+     "off_board": false,
+     "R_mohm": 9.838,
+     "I": 5.731550730227839,
+     "P_W": 0.32318492858049824
+    },
+    {
+     "name": "U3 BATFET (discharge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 19.5,
+     "I": 5.731550730227839,
+     "P_W": 0.6405881385769177
+    },
+    {
+     "name": "copper vsys_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_discharge",
+     "off_board": false,
+     "R_mohm": 2.646,
+     "I": 5.731550730227839,
+     "P_W": 0.08692288280382175
+    },
+    {
+     "name": "Q2 (AP50P20K candidate)",
+     "ref": "Q2",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 8.0,
+     "I": 5.731550730227839,
+     "P_W": 0.2628053901854021
+    },
+    {
+     "name": "copper boost_vin",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:boost_vin",
+     "off_board": false,
+     "R_mohm": 4.839,
+     "I": 5.731550730227839,
+     "P_W": 0.15896441038839512
+    },
+    {
+     "name": "copper gnd_discharge_j4",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_discharge_j4",
+     "off_board": false,
+     "R_mohm": 1.085,
+     "I": 5.731550730227839,
+     "P_W": 0.03564298104389516
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 5.731550730227839,
+     "P_W": 0.11497735820611343
+    },
+    {
+     "name": "copper q4d_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_discharge",
+     "off_board": false,
+     "R_mohm": 0.734,
+     "I": 5.731550730227839,
+     "P_W": 0.024112394549510644
+    },
+    {
+     "name": "Q4 pass FET + HY2113 OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 5.731550730227839,
+     "P_W": 0.11497735820611343
+    },
+    {
+     "name": "copper u4vss_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_discharge",
+     "off_board": false,
+     "R_mohm": 5.44,
+     "I": 5.731550730227839,
+     "P_W": 0.17870766532607346
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 5.731550730227839,
+     "P_W": 0.11497735820611343
+    },
+    {
+     "name": "copper bat_minus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_discharge",
+     "off_board": false,
+     "R_mohm": 3.676,
+     "I": 5.731550730227839,
+     "P_W": 0.12075907679019228
+    }
+   ],
+   "path_loss_W": 2.4844964574652453,
+   "path_loss_board_W": 2.4844964574652453,
+   "converter_loss_W": 1.3888888888888895,
+   "P_out_max": 7.244360528669347,
+   "V_src_min": 3.2176440329218607,
+   "fails": [
+    "node 2.42 V < TPS61088 VIN UVLO rising (2.7 V max) 2.70 V -> LATCHES: boost off until VIN recovers"
+   ]
+  },
+  {
+   "source": "nominal",
+   "V": 3.7,
+   "R_corner": "hot",
+   "R_total_mohm": 147.13000000000002,
+   "I": 4.592400365112393,
+   "V_node": 3.0243201342810138,
+   "rows": [
+    {
+     "name": "source 1S cell + holder (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 40.0,
+     "I": 4.592400365112393,
+     "P_W": 0.8436056445393777
+    },
+    {
+     "name": "copper bat_plus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_discharge",
+     "off_board": false,
+     "R_mohm": 3.772,
+     "I": 4.592400365112393,
+     "P_W": 0.07955201228006331
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 7.0,
+     "I": 4.592400365112393,
+     "P_W": 0.1476309877943911
+    },
+    {
+     "name": "copper bat_fuse_charger_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge",
+     "off_board": false,
+     "R_mohm": 9.838,
+     "I": 4.592400365112393,
+     "P_W": 0.20748480827445992
+    },
+    {
+     "name": "U3 BATFET (discharge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 30.0,
+     "I": 4.592400365112393,
+     "P_W": 0.6327042334045333
+    },
+    {
+     "name": "copper vsys_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_discharge",
+     "off_board": false,
+     "R_mohm": 2.646,
+     "I": 4.592400365112393,
+     "P_W": 0.055804513386279835
+    },
+    {
+     "name": "Q2 (AP50P20K candidate)",
+     "ref": "Q2",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 18.599999999999998,
+     "I": 4.592400365112393,
+     "P_W": 0.3922766247108106
+    },
+    {
+     "name": "copper boost_vin",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:boost_vin",
+     "off_board": false,
+     "R_mohm": 4.839,
+     "I": 4.592400365112393,
+     "P_W": 0.10205519284815122
+    },
+    {
+     "name": "copper gnd_discharge_j4",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_discharge_j4",
+     "off_board": false,
+     "R_mohm": 1.085,
+     "I": 4.592400365112393,
+     "P_W": 0.02288280310813062
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 4.592400365112393,
+     "P_W": 0.13708591723764887
+    },
+    {
+     "name": "copper q4d_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_discharge",
+     "off_board": false,
+     "R_mohm": 0.734,
+     "I": 4.592400365112393,
+     "P_W": 0.01548016357729758
+    },
+    {
+     "name": "Q4 pass FET + HY2113 OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 4.592400365112393,
+     "P_W": 0.13708591723764887
+    },
+    {
+     "name": "copper u4vss_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_discharge",
+     "off_board": false,
+     "R_mohm": 5.44,
+     "I": 4.592400365112393,
+     "P_W": 0.11473036765735538
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 4.592400365112393,
+     "P_W": 0.13708591723764887
+    },
+    {
+     "name": "copper bat_minus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_discharge",
+     "off_board": false,
+     "R_mohm": 3.676,
+     "I": 4.592400365112393,
+     "P_W": 0.07752735873316881
+    }
+   ],
+   "path_loss_W": 2.2593868174875884,
+   "path_loss_board_W": 2.2593868174875884,
+   "converter_loss_W": 1.3888888888888895,
+   "P_out_max": 15.212987999999994,
+   "V_src_min": 3.4568415637860457,
+   "fails": []
+  },
+  {
+   "source": "nominal",
+   "V": 3.7,
+   "R_corner": "typ",
+   "R_total_mohm": 100.63,
+   "I": 4.243504465290728,
+   "V_node": 3.272976145657794,
+   "rows": [
+    {
+     "name": "source 1S cell + holder (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 25.0,
+     "I": 4.243504465290728,
+     "P_W": 0.4501832536735588
+    },
+    {
+     "name": "copper bat_plus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_discharge",
+     "off_board": false,
+     "R_mohm": 3.772,
+     "I": 4.243504465290728,
+     "P_W": 0.06792364931426655
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 5.6,
+     "I": 4.243504465290728,
+     "P_W": 0.10084104882287717
+    },
+    {
+     "name": "copper bat_fuse_charger_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge",
+     "off_board": false,
+     "R_mohm": 9.838,
+     "I": 4.243504465290728,
+     "P_W": 0.17715611398561884
+    },
+    {
+     "name": "U3 BATFET (discharge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 19.5,
+     "I": 4.243504465290728,
+     "P_W": 0.35114293786537587
+    },
+    {
+     "name": "copper vsys_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_discharge",
+     "off_board": false,
+     "R_mohm": 2.646,
+     "I": 4.243504465290728,
+     "P_W": 0.04764739556880946
+    },
+    {
+     "name": "Q2 (AP50P20K candidate)",
+     "ref": "Q2",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 8.0,
+     "I": 4.243504465290728,
+     "P_W": 0.14405864117553882
+    },
+    {
+     "name": "copper boost_vin",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:boost_vin",
+     "off_board": false,
+     "R_mohm": 4.839,
+     "I": 4.243504465290728,
+     "P_W": 0.08713747058105405
+    },
+    {
+     "name": "copper gnd_discharge_j4",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_discharge_j4",
+     "off_board": false,
+     "R_mohm": 1.085,
+     "I": 4.243504465290728,
+     "P_W": 0.01953795320943245
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 4.243504465290728,
+     "P_W": 0.06302565551429823
+    },
+    {
+     "name": "copper q4d_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_discharge",
+     "off_board": false,
+     "R_mohm": 0.734,
+     "I": 4.243504465290728,
+     "P_W": 0.013217380327855684
+    },
+    {
+     "name": "Q4 pass FET + HY2113 OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 4.243504465290728,
+     "P_W": 0.06302565551429823
+    },
+    {
+     "name": "copper u4vss_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_discharge",
+     "off_board": false,
+     "R_mohm": 5.44,
+     "I": 4.243504465290728,
+     "P_W": 0.0979598759993664
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 4.243504465290728,
+     "P_W": 0.06302565551429823
+    },
+    {
+     "name": "copper bat_minus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_discharge",
+     "off_board": false,
+     "R_mohm": 3.676,
+     "I": 4.243504465290728,
+     "P_W": 0.06619494562016008
+    }
+   ],
+   "path_loss_W": 1.36189437901325,
+   "path_loss_board_W": 1.36189437901325,
+   "converter_loss_W": 1.3888888888888895,
+   "P_out_max": 16.719587999999995,
+   "V_src_min": 3.2176440329218607,
+   "fails": []
+  },
+  {
+   "source": "full",
+   "V": 4.2,
+   "R_corner": "hot",
+   "R_total_mohm": 147.13000000000002,
+   "I": 3.8173568060231036,
+   "V_node": 3.638352293129821,
+   "rows": [
+    {
+     "name": "source 1S cell + holder (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 40.0,
+     "I": 3.8173568060231036,
+     "P_W": 0.5828885193796365
+    },
+    {
+     "name": "copper bat_plus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_discharge",
+     "off_board": false,
+     "R_mohm": 3.772,
+     "I": 3.8173568060231036,
+     "P_W": 0.05496638737749971
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 7.0,
+     "I": 3.8173568060231036,
+     "P_W": 0.10200549089143637
+    },
+    {
+     "name": "copper bat_fuse_charger_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge",
+     "off_board": false,
+     "R_mohm": 9.838,
+     "I": 3.8173568060231036,
+     "P_W": 0.14336143134142157
+    },
+    {
+     "name": "U3 BATFET (discharge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 30.0,
+     "I": 3.8173568060231036,
+     "P_W": 0.4371663895347273
+    },
+    {
+     "name": "copper vsys_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_discharge",
+     "off_board": false,
+     "R_mohm": 2.646,
+     "I": 3.8173568060231036,
+     "P_W": 0.038558075556962945
+    },
+    {
+     "name": "Q2 (AP50P20K candidate)",
+     "ref": "Q2",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 18.599999999999998,
+     "I": 3.8173568060231036,
+     "P_W": 0.2710431615115309
+    },
+    {
+     "name": "copper boost_vin",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:boost_vin",
+     "off_board": false,
+     "R_mohm": 4.839,
+     "I": 3.8173568060231036,
+     "P_W": 0.07051493863195152
+    },
+    {
+     "name": "copper gnd_discharge_j4",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_discharge_j4",
+     "off_board": false,
+     "R_mohm": 1.085,
+     "I": 3.8173568060231036,
+     "P_W": 0.015810851088172637
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 3.8173568060231036,
+     "P_W": 0.09471938439919092
+    },
+    {
+     "name": "copper q4d_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_discharge",
+     "off_board": false,
+     "R_mohm": 0.734,
+     "I": 3.8173568060231036,
+     "P_W": 0.010696004330616328
+    },
+    {
+     "name": "Q4 pass FET + HY2113 OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 3.8173568060231036,
+     "P_W": 0.09471938439919092
+    },
+    {
+     "name": "copper u4vss_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_discharge",
+     "off_board": false,
+     "R_mohm": 5.44,
+     "I": 3.8173568060231036,
+     "P_W": 0.07927283863563056
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 3.8173568060231036,
+     "P_W": 0.09471938439919092
+    },
+    {
+     "name": "copper bat_minus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_discharge",
+     "off_board": false,
+     "R_mohm": 3.676,
+     "I": 3.8173568060231036,
+     "P_W": 0.053567454930988585
+    }
+   ],
+   "path_loss_W": 1.5611211770285112,
+   "path_loss_board_W": 1.5611211770285112,
+   "converter_loss_W": 1.3888888888888895,
+   "P_out_max": 17.912987999999963,
+   "V_src_min": 3.4568415637860457,
+   "fails": []
+  },
+  {
+   "source": "full",
+   "V": 4.2,
+   "R_corner": "typ",
+   "R_total_mohm": 100.63,
+   "I": 3.6210326462320226,
+   "V_node": 3.8356154848096717,
+   "rows": [
+    {
+     "name": "source 1S cell + holder (assumed)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 25.0,
+     "I": 3.6210326462320226,
+     "P_W": 0.3277969356269521
+    },
+    {
+     "name": "copper bat_plus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_discharge",
+     "off_board": false,
+     "R_mohm": 3.772,
+     "I": 3.6210326462320226,
+     "P_W": 0.04945800164739453
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 5.6,
+     "I": 3.6210326462320226,
+     "P_W": 0.07342651358043727
+    },
+    {
+     "name": "copper bat_fuse_charger_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge",
+     "off_board": false,
+     "R_mohm": 9.838,
+     "I": 3.6210326462320226,
+     "P_W": 0.1289946501079182
+    },
+    {
+     "name": "U3 BATFET (discharge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 19.5,
+     "I": 3.6210326462320226,
+     "P_W": 0.25568160978902266
+    },
+    {
+     "name": "copper vsys_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_discharge",
+     "off_board": false,
+     "R_mohm": 2.646,
+     "I": 3.6210326462320226,
+     "P_W": 0.03469402766675661
+    },
+    {
+     "name": "Q2 (AP50P20K candidate)",
+     "ref": "Q2",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 8.0,
+     "I": 3.6210326462320226,
+     "P_W": 0.10489501940062468
+    },
+    {
+     "name": "copper boost_vin",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:boost_vin",
+     "off_board": false,
+     "R_mohm": 4.839,
+     "I": 3.6210326462320226,
+     "P_W": 0.06344837485995286
+    },
+    {
+     "name": "copper gnd_discharge_j4",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_discharge_j4",
+     "off_board": false,
+     "R_mohm": 1.085,
+     "I": 3.6210326462320226,
+     "P_W": 0.014226387006209722
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 3.6210326462320226,
+     "P_W": 0.04589157098777329
+    },
+    {
+     "name": "copper q4d_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_discharge",
+     "off_board": false,
+     "R_mohm": 0.734,
+     "I": 3.6210326462320226,
+     "P_W": 0.009624118030007314
+    },
+    {
+     "name": "Q4 pass FET + HY2113 OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 3.6210326462320226,
+     "P_W": 0.04589157098777329
+    },
+    {
+     "name": "copper u4vss_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_discharge",
+     "off_board": false,
+     "R_mohm": 5.44,
+     "I": 3.6210326462320226,
+     "P_W": 0.07132861319242478
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 3.6210326462320226,
+     "P_W": 0.04589157098777329
+    },
+    {
+     "name": "copper bat_minus_discharge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_discharge",
+     "off_board": false,
+     "R_mohm": 3.676,
+     "I": 3.6210326462320226,
+     "P_W": 0.04819926141458704
+    }
+   ],
+   "path_loss_W": 0.9916512896586556,
+   "path_loss_board_W": 0.9916512896586556,
+   "converter_loss_W": 1.3888888888888895,
+   "P_out_max": 19.419587999999965,
+   "V_src_min": 3.2176440329218607,
+   "fails": []
+  }
+ ]
+}

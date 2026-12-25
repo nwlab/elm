@@ -1,0 +1,290 @@
+{
+ "name": "Charge battery loop: 1.44 A constant current through BATFET, F1, protector FETs and copper",
+ "spec": "/home/ayakoven/Documents/elm/hardware/elm/docs/pb_charge_bat.json",
+ "corners": [
+  {
+   "source": "cv",
+   "V": 4.35,
+   "R_corner": "hot",
+   "R_total_mohm": 124.419,
+   "I": 1.44,
+   "V_node": 4.170836639999999,
+   "rows": [
+    {
+     "name": "source L2 buck output (VSYS) at CV (cell 4.208 V + path drop)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 0.0,
+     "I": 1.44,
+     "P_W": 0.0
+    },
+    {
+     "name": "copper vsys_charge_only",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_charge_only",
+     "off_board": false,
+     "R_mohm": 3.638,
+     "I": 1.44,
+     "P_W": 0.007543756799999999
+    },
+    {
+     "name": "U3 BATFET (charge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 30.0,
+     "I": 1.44,
+     "P_W": 0.06220799999999999
+    },
+    {
+     "name": "copper bat_charge_only",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_charge_only",
+     "off_board": false,
+     "R_mohm": 9.894,
+     "I": 1.44,
+     "P_W": 0.020516198399999998
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 7.0,
+     "I": 1.44,
+     "P_W": 0.014515199999999999
+    },
+    {
+     "name": "copper bat_plus_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_charge",
+     "off_board": false,
+     "R_mohm": 4.037,
+     "I": 1.44,
+     "P_W": 0.008371123199999999
+    },
+    {
+     "name": "cell + holder contact (off board)",
+     "ref": null,
+     "run": null,
+     "off_board": true,
+     "R_mohm": 40.0,
+     "I": 1.44,
+     "P_W": 0.082944
+    },
+    {
+     "name": "copper bat_minus_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_charge",
+     "off_board": false,
+     "R_mohm": 3.44,
+     "I": 1.44,
+     "P_W": 0.007133183999999999
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 1.44,
+     "P_W": 0.013478399999999998
+    },
+    {
+     "name": "copper u4vss_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_charge",
+     "off_board": false,
+     "R_mohm": 5.556,
+     "I": 1.44,
+     "P_W": 0.0115209216
+    },
+    {
+     "name": "Q4 pass FET + HY2113 charge OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 1.44,
+     "P_W": 0.013478399999999998
+    },
+    {
+     "name": "copper q4d_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_charge",
+     "off_board": false,
+     "R_mohm": 0.769,
+     "I": 1.44,
+     "P_W": 0.0015945984
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 6.5,
+     "I": 1.44,
+     "P_W": 0.013478399999999998
+    },
+    {
+     "name": "copper gnd_charge_return",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_charge_return",
+     "off_board": false,
+     "R_mohm": 0.585,
+     "I": 1.44,
+     "P_W": 0.001213056
+    }
+   ],
+   "path_loss_W": 0.2579952384,
+   "path_loss_board_W": 0.17505123839999998,
+   "converter_loss_W": 0.0,
+   "P_out_max": 0.0,
+   "V_src_min": 0.5000000000000528,
+   "fails": []
+  },
+  {
+   "source": "cv",
+   "V": 4.35,
+   "R_corner": "typ",
+   "R_total_mohm": 88.519,
+   "I": 1.4399999999999977,
+   "V_node": 4.22253264,
+   "rows": [
+    {
+     "name": "source L2 buck output (VSYS) at CV (cell 4.208 V + path drop)",
+     "ref": null,
+     "run": null,
+     "off_board": false,
+     "R_mohm": 0.0,
+     "I": 1.4399999999999977,
+     "P_W": 0.0
+    },
+    {
+     "name": "copper vsys_charge_only",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:vsys_charge_only",
+     "off_board": false,
+     "R_mohm": 3.638,
+     "I": 1.4399999999999977,
+     "P_W": 0.007543756799999976
+    },
+    {
+     "name": "U3 BATFET (charge)",
+     "ref": "U3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 19.5,
+     "I": 1.4399999999999977,
+     "P_W": 0.04043519999999988
+    },
+    {
+     "name": "copper bat_charge_only",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_charge_only",
+     "off_board": false,
+     "R_mohm": 9.894,
+     "I": 1.4399999999999977,
+     "P_W": 0.02051619839999994
+    },
+    {
+     "name": "F1 10 A fuse",
+     "ref": "F1",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 5.6,
+     "I": 1.4399999999999977,
+     "P_W": 0.011612159999999965
+    },
+    {
+     "name": "copper bat_plus_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_plus_charge",
+     "off_board": false,
+     "R_mohm": 4.037,
+     "I": 1.4399999999999977,
+     "P_W": 0.008371123199999974
+    },
+    {
+     "name": "cell + holder contact (off board)",
+     "ref": null,
+     "run": null,
+     "off_board": true,
+     "R_mohm": 25.0,
+     "I": 1.4399999999999977,
+     "P_W": 0.051839999999999845
+    },
+    {
+     "name": "copper bat_minus_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:bat_minus_charge",
+     "off_board": false,
+     "R_mohm": 3.44,
+     "I": 1.4399999999999977,
+     "P_W": 0.007133183999999978
+    },
+    {
+     "name": "Q3 reverse-polarity FET",
+     "ref": "Q3",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 1.4399999999999977,
+     "P_W": 0.007257599999999978
+    },
+    {
+     "name": "copper u4vss_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:u4vss_charge",
+     "off_board": false,
+     "R_mohm": 5.556,
+     "I": 1.4399999999999977,
+     "P_W": 0.011520921599999965
+    },
+    {
+     "name": "Q4 pass FET + HY2113 charge OCD sense",
+     "ref": "Q4",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 1.4399999999999977,
+     "P_W": 0.007257599999999978
+    },
+    {
+     "name": "copper q4d_charge",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:q4d_charge",
+     "off_board": false,
+     "R_mohm": 0.769,
+     "I": 1.4399999999999977,
+     "P_W": 0.0015945983999999952
+    },
+    {
+     "name": "Q5 pass FET",
+     "ref": "Q5",
+     "run": null,
+     "off_board": false,
+     "R_mohm": 3.5,
+     "I": 1.4399999999999977,
+     "P_W": 0.007257599999999978
+    },
+    {
+     "name": "copper gnd_charge_return",
+     "ref": null,
+     "run": "power_runs_inner_15.2um.json:gnd_charge_return",
+     "off_board": false,
+     "R_mohm": 0.585,
+     "I": 1.4399999999999977,
+     "P_W": 0.0012130559999999964
+    }
+   ],
+   "path_loss_W": 0.18355299839999945,
+   "path_loss_board_W": 0.13171299839999961,
+   "converter_loss_W": 0.0,
+   "P_out_max": 0.0,
+   "V_src_min": 0.5000000000000528,
+   "fails": []
+  }
+ ]
+}

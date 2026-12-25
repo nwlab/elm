@@ -5440,7 +5440,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "minipc:TPS61088-Q1"
+		(symbol "minipc:TPS61088"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -5456,7 +5456,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS61088-Q1"
+			(property "Value" "TPS61088RHLT"
 				(at 0 -21.59 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5477,7 +5477,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088-q1.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5499,7 +5499,7 @@
 					)
 				)
 			)
-			(symbol "TPS61088-Q1_0_1"
+			(symbol "TPS61088_0_1"
 				(rectangle
 					(start -8.89 20.32)
 					(end 8.89 -20.32)
@@ -5512,7 +5512,7 @@
 					)
 				)
 			)
-			(symbol "TPS61088-Q1_1_1"
+			(symbol "TPS61088_1_1"
 				(pin power_out line
 					(at 6.35 22.86 270)
 					(length 2.54)
@@ -6280,7 +6280,7 @@
 		)
 		(uuid "17d02f5e-f737-4b39-be3e-e90aa7fa2e1d")
 	)
-	(text "ILIM = 550000 / 69.8k = 7.9 A (-Q1 has a 0.6 V ILIM reference)\nFSW 267k (to SW) = 594 kHz, SS 10 nF = 2.4 ms"
+	(text "ILIM = 1190000 / 100k = 11.9 A typ (10.6 A min, 13 A max; MODE floating = PFM)\nFSW 267k (to SW) = 594 kHz, SS 10 nF = 2.4 ms"
 		(exclude_from_sim no)
 		(at 70.866 259.842 0)
 		(effects
@@ -6383,7 +6383,7 @@
 		)
 		(uuid "e2e39cf7-23b4-4c10-b2dc-226007f29e29")
 	)
-	(text "5/9/12 V selectable boost TPS61088-Q1 (5 V default)"
+	(text "5/9/12 V selectable boost TPS61088RHLT (5 V default)"
 		(exclude_from_sim no)
 		(at 52.07 167.64 0)
 		(effects
@@ -9882,7 +9882,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "69.8k"
+		(property "Value" "100k"
 			(at 97.79 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9905,7 +9905,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C26985.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25741.pdf"
 			(at 95.25 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -9929,7 +9929,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C26985"
+		(property "LCSC" "C25741"
 			(at 95.25 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -10134,7 +10134,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AOD4185"
+		(property "Value" "AP50P20K"
 			(at 45.72 182.88 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10156,7 +10156,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.aosmd.com/res/datasheets/AOD4185.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2995329.pdf"
 			(at 50.8 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -10167,7 +10167,7 @@
 				)
 			)
 		)
-		(property "Description" "-40 V / -40 A P-FET, DPAK input switch (1=G, 2=D tab, 3=S)"
+		(property "Description" "-20 V / -50 A P-FET, DPAK input switch (1=G, 2=D tab, 3=S)"
 			(at 50.8 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -10178,7 +10178,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C400894"
+		(property "LCSC" "C2995329"
 			(at 50.8 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -12679,9 +12679,19 @@
 				(justify left)
 			)
 		)
-		(property "Description" "N-FET SOT-23, AOD4185 gate driver"
+		(property "Description" "N-FET SOT-23, Q2 gate driver"
 			(at 48.26 209.55 0)
 			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8545"
+			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12707,7 +12717,6 @@
 				)
 			)
 		)
-		(property "LCSC" "C8545")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -18952,7 +18961,7 @@
 		)
 	)
 	(symbol
-		(lib_id "minipc:TPS61088-Q1")
+		(lib_id "minipc:TPS61088")
 		(at 116.84 220.98 0)
 		(unit 1)
 		(body_style 1)
@@ -18973,7 +18982,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TPS61088-Q1"
+		(property "Value" "TPS61088RHLT"
 			(at 107.95 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18996,7 +19005,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
 			(at 116.84 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -19020,7 +19029,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C1850351"
+		(property "LCSC" "C92483"
 			(at 116.84 220.98 0)
 			(hide yes)
 			(show_name no)

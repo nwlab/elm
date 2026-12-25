@@ -1324,7 +1324,7 @@
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R15"
-			(at 1.99 0.1 0)
+			(at 2.315 -0.8 90)
 			(layer "F.SilkS")
 			(uuid "03a454dc-8c59-4dee-8304-801a7bf18574")
 			(effects
@@ -4473,7 +4473,7 @@
 				)
 			)
 		)
-		(property "Description" "N-FET SOT-23, AOD4185 gate driver"
+		(property "Description" "N-FET SOT-23, Q2 gate driver"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5646,7 +5646,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS61088-Q1"
+		(property "Value" "TPS61088RHLT"
 			(at 0 3.7 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5658,7 +5658,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5684,7 +5684,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1850351"
+		(property "LCSC" "C92483"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9516,7 +9516,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C20"
-			(at 1 -1.2 180)
+			(at 2.5 -0.95 180)
 			(layer "F.SilkS")
 			(uuid "07c17e3e-324d-4dda-bc60-4eb78ad85ab5")
 			(effects
@@ -10389,7 +10389,7 @@
 				)
 			)
 		)
-		(property "Value" "AOD4185"
+		(property "Value" "AP50P20K"
 			(at 0 4.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10401,7 +10401,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.aosmd.com/res/datasheets/AOD4185.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2995329.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10412,7 +10412,7 @@
 				)
 			)
 		)
-		(property "Description" "-40 V / -40 A P-FET, DPAK input switch (1=G, 2=D tab, 3=S)"
+		(property "Description" "-20 V / -50 A P-FET, DPAK input switch (1=G, 2=D tab, 3=S)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10423,7 +10423,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C400894"
+		(property "LCSC" "C2995329"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12115,7 +12115,7 @@
 				)
 			)
 		)
-		(property "Value" "69.8k"
+		(property "Value" "100k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12127,7 +12127,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C26985.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25741.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12149,7 +12149,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C26985"
+		(property "LCSC" "C25741"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14580,15 +14580,14 @@
 		(descr "Resistor SMD 1206 (3216 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "TH1"
-			(at 0.005 1.8 180)
-			(layer "B.SilkS")
+			(at -0.695 -0.6 90)
+			(layer "F.SilkS")
 			(uuid "ca812c24-df12-4da3-98c4-6ade86801c87")
 			(effects
 				(font
 					(size 0.8 0.8)
 					(thickness 0.1)
 				)
-				(justify mirror)
 			)
 		)
 		(property "Value" "10k"

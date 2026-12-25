@@ -1313,7 +1313,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "TPS61088-Q1"
+	(symbol "TPS61088"
 		(pin_names
 			(offset 0.508)
 		)
@@ -1332,7 +1332,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS61088-Q1"
+		(property "Value" "TPS61088RHLT"
 			(at 0 -21.59 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1353,7 +1353,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61088.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1375,7 +1375,7 @@
 				)
 			)
 		)
-		(symbol "TPS61088-Q1_0_1"
+		(symbol "TPS61088_0_1"
 			(rectangle
 				(start -8.89 20.32)
 				(end 8.89 -20.32)
@@ -1388,7 +1388,7 @@
 				)
 			)
 		)
-		(symbol "TPS61088-Q1_1_1"
+		(symbol "TPS61088_1_1"
 			(pin power_in line
 				(at -11.43 12.7 0)
 				(length 2.54)

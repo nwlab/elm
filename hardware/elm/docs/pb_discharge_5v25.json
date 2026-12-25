@@ -1,0 +1,139 @@
+{
+ "name": "5 V 2.5 A at J4 (12.5 W) discharge: path budget (AP50P20K Q2)",
+ "note": "Source R assumes 1S 18650 + holder/wiring: 25 mOhm typ cold, 40 mOhm hot (assumption; bench IR check required). Converter eta 0.90 conservative (WEBENCH 93.4 % at 3.0 V/5 V/2.5 A).",
+ "source": {
+  "name": "1S cell + holder (assumed)",
+  "V": {
+   "empty": 3.0,
+   "nominal": 3.7,
+   "full": 4.2
+  },
+  "R": {
+   "typ": 0.025,
+   "hot": 0.04
+  }
+ },
+ "path": [
+  {
+   "name": "copper bat_plus_discharge",
+   "from_power_run": "power_runs_inner_15.2um.json:bat_plus_discharge"
+  },
+  {
+   "name": "F1 10 A fuse",
+   "ref": "F1",
+   "R": {
+    "typ": 0.0056,
+    "hot": 0.007
+   },
+   "limits": [
+    {
+     "what": "F1 10 A at 75 % continuous / 85 C derating (6.75 A)",
+     "I_max": 6.75,
+     "continuous": true
+    }
+   ]
+  },
+  {
+   "name": "copper bat_fuse_charger_discharge",
+   "from_power_run": "power_runs_inner_15.2um.json:bat_fuse_charger_discharge"
+  },
+  {
+   "name": "U3 BATFET (discharge)",
+   "ref": "U3",
+   "R": {
+    "typ": 0.0195,
+    "hot": 0.03
+   },
+   "limits": [
+    {
+     "what": "BATFET_OCP 6.0 A typ, 100 us deglitch",
+     "I_max": 6.0,
+     "latches": "BATFET off until USB input returns"
+    }
+   ]
+  },
+  {
+   "name": "copper vsys_discharge",
+   "from_power_run": "power_runs_inner_15.2um.json:vsys_discharge"
+  },
+  {
+   "name": "Q2 (AP50P20K candidate)",
+   "ref": "Q2",
+   "R": {
+    "typ": 0.008,
+    "hot": 0.0186
+   },
+   "limits": [
+    {
+     "what": "Q2 TO-252 dissipation review limit (Tj checked by thermal solve)",
+     "P_max": 2.5
+    }
+   ]
+  },
+  {
+   "name": "copper boost_vin",
+   "from_power_run": "power_runs_inner_15.2um.json:boost_vin"
+  },
+  {
+   "name": "copper gnd_discharge_j4",
+   "from_power_run": "power_runs_inner_15.2um.json:gnd_discharge_j4"
+  },
+  {
+   "name": "Q5 pass FET",
+   "ref": "Q5",
+   "R": {
+    "typ": 0.0035,
+    "hot": 0.0065
+   }
+  },
+  {
+   "name": "copper q4d_discharge",
+   "from_power_run": "power_runs_inner_15.2um.json:q4d_discharge"
+  },
+  {
+   "name": "Q4 pass FET + HY2113 OCD sense",
+   "ref": "Q4",
+   "R": {
+    "typ": 0.0035,
+    "hot": 0.0065
+   },
+   "limits": [
+    {
+     "what": "HY2113 discharge OCD 250 mV +/-15 mV over Q4+Q5 (~18 A hot est.)",
+     "I_max": 18.0,
+     "latches": "protector gates off after TOD ~145 ms"
+    }
+   ]
+  },
+  {
+   "name": "copper u4vss_discharge",
+   "from_power_run": "power_runs_inner_15.2um.json:u4vss_discharge"
+  },
+  {
+   "name": "Q3 reverse-polarity FET",
+   "ref": "Q3",
+   "R": {
+    "typ": 0.0035,
+    "hot": 0.0065
+   }
+  },
+  {
+   "name": "copper bat_minus_discharge",
+   "from_power_run": "power_runs_inner_15.2um.json:bat_minus_discharge"
+  }
+ ],
+ "loads": [
+  {
+   "name": "5 V 2.5 A at J4 (12.5 W)",
+   "P_out": 12.5,
+   "eff": 0.9
+  }
+ ],
+ "node_limits": [
+  {
+   "what": "TPS61088 VIN UVLO rising (2.7 V max)",
+   "V_min": 2.7,
+   "latches": "boost off until VIN recovers"
+  }
+ ]
+}
