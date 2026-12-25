@@ -27,10 +27,10 @@ powers the light only when external power is absent.
 > schematic text notes, title block and top silkscreen use the current designators and
 > project name (section 3). `hardware/elm/production/` has been regenerated from the
 > routed board with `jlcimport-cli production`: `elm-bom.csv`, `elm-cpl.csv`,
-> `elm-gerbers.zip` and `elm-report.txt`. The production check still reports one error —
-> `U2` (TPS61088-Q1, `C1850351`) is **out of stock** at JLCPCB (snapshot 2026-12-22) — plus
-> `D1`/`Q2` estimated-placement warnings, so review `elm-report.txt` and resolve `U2`
-> before ordering.
+> `elm-gerbers.zip` and `elm-report.txt`. The production check has **0 errors**. `Q2`
+> now uses JLC's exact AP50P20K footprint and has a high-confidence solved placement;
+> `D1` also uses its exact JLC footprint, with only the normal polarized-part reminder
+> to verify diode polarity in JLC's placement preview.
 
 ## 1. Goal
 
@@ -107,12 +107,12 @@ Also note:
 - `hardware/elm/production/` has been regenerated from the routed board with
   `jlcimport-cli production` (5 boards): `elm-bom.csv`, `elm-cpl.csv`,
   `elm-gerbers.zip` (Gerbers and drill files) and `elm-report.txt` (stock, cost and
-  placement checks). The check reports **1 error**: `U2` TPS61088-Q1 (`C1850351`) is out
-  of stock at JLCPCB's international parts library (stock snapshot 2026-12-22). It also
-  reports 2 warnings: estimated placements for `D1` and `Q2`. The package has 22 extended
-  parts (estimated $66 loading fees on 5 boards, parts ≈ $77.25) and 2 preferred extended
-  parts. Resolve `U2` and check the flagged placements in JLC's placement preview before
-  ordering. The BOM/CPL exclude the non-assembled parts (`BT1`, `TH1`, `J1`, `J4`,
+  placement checks). The check reports **0 errors and 1 warning**: `D1` is a polarized
+  part whose polarity should be checked in JLC's placement preview. `Q2`'s exact imported
+  footprint is solved at high confidence. The package has 22 extended parts (estimated
+  $66 loading fees on 5 boards, parts ≈ $35.72) and 2 preferred extended parts. Review
+  `D1` polarity in JLC's placement preview before ordering. The BOM/CPL exclude the
+  non-assembled parts (`BT1`, `TH1`, `J1`, `J4`,
   `J2`/`J3`, `J5`/`J6`, `JP1`/`JP2` and the `REF**` YAK logo).
 - The KiCad title block now says `Elm`, and the schematic text notes and top silkscreen
   use the current designators: the USB-A socket is `J4`, the output pads are `J2`

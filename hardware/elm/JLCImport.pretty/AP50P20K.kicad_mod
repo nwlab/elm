@@ -1,0 +1,149 @@
+(footprint "AP50P20K"
+	(version 20241229)
+	(generator "JLCImport")
+	(generator_version "1.0")
+	(layer "F.Cu")
+	(descr "AP50P20K; TO-252-2_L6.6-W6.1-P4.57-LS10.1-BR-CW; ALLPOWER")
+	(tags "ALLPOWER AP50P20K C2995329 TO-252-2_L6.6-W6.1-P4.57-LS10.1-BR-CW")
+	(property "Reference" "REF**"
+		(at 0 -4.346145 0)
+		(layer "F.SilkS")
+		(uuid "df916321-1672-4360-b2f5-03a91bbb5825")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "~"
+		(at 0 4.346298 0)
+		(layer "F.Fab")
+		(uuid "ebf0e8fa-8dec-4f66-aa09-13d1a28b65a8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20190819/C412294_ECD65B3DCA3F7F0DC51FD91024945223.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e350239c-6360-4959-b627-0db3fc473cc5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "AP50P20K; TO-252-2_L6.6-W6.1-P4.57-LS10.1-BR-CW; ALLPOWER"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8e21afc4-10f5-4fef-8fb6-241112c62ef5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C2995329"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "361a909e-3d47-46c6-9ab5-70e13fa1ce98")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -4.584827 3.346298)
+		(end 1.382547 3.346298)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a6abf5f0-a090-4330-9bbd-baf5a1d10f74")
+	)
+	(fp_line
+		(start -4.584827 -3.346145)
+		(end 1.382547 -3.346145)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "994c21ec-59fe-49ae-9396-f50c1d1cf372")
+	)
+	(fp_line
+		(start 1.382547 3.346298)
+		(end 1.382547 -3.346145)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c7625c61-16a8-4a8f-a107-b4da2cd84fe3")
+	)
+	(fp_circle
+		(center 4.952873 2.285)
+		(end 5.252847 2.285)
+		(stroke
+			(width 0.6)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Fab")
+		(uuid "b3b0e512-8ee1-42e8-9214-2963408f14d1")
+	)
+	(fp_rect
+		(start -6.78 -3.6)
+		(end 5.51 3.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "0be0f26c-7be6-530f-9430-c4d10eef4db3")
+	)
+	(pad "2" smd rect
+		(at -3.424 0)
+		(size 6.2 5.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2fedf749-5627-41e8-8e39-e4a0cebd7d49")
+	)
+	(pad "3" smd rect
+		(at 3.424 -2.285)
+		(size 3 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "2994384f-3b9b-4eb5-965d-5f187299769e")
+	)
+	(pad "1" smd rect
+		(at 3.423 2.285)
+		(size 3 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d3da1ef2-d55d-40d9-8952-0ad7381b5a29")
+	)
+	(model "${KIPRJMOD}/JLCImport.3dshapes/AP50P20K.wrl"
+		(offset
+			(xyz -1 0 0.05)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 -90)
+		)
+	)
+	(embedded_fonts no)
+)

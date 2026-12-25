@@ -10145,7 +10145,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:TO-252-3_TabPin2"
+		(property "Footprint" "JLCImport:AP50P20K"
 			(at 53.34 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -19144,7 +19144,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123F"
+		(property "Footprint" "JLCImport:SMF12A-C123800"
 			(at 66.04 49.53 90)
 			(hide yes)
 			(show_name no)
